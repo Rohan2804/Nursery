@@ -132,7 +132,7 @@ export function Header() {
 
         {/* Category bar */}
         <nav className="hidden border-t border-line lg:block" aria-label="Primary">
-          <ul className="container-x flex h-12 items-center gap-1">
+          <ul className="container-x flex h-12 items-center gap-0.5 xl:gap-1">
             {nav.map((item) => {
               const menu = "menu" in item ? item.menu : null;
               const active = !item.href.startsWith("/#") && pathname.startsWith(item.href);
@@ -143,7 +143,7 @@ export function Header() {
                     aria-expanded={menu ? mega === menu : undefined}
                     onFocus={() => openMega(menu)}
                     className={cn(
-                      "relative flex h-12 items-center gap-1 px-3 text-sm font-semibold transition-colors hover:text-leaf-700",
+                      "relative flex h-12 items-center gap-1 whitespace-nowrap px-2 text-[0.82rem] font-semibold transition-colors hover:text-leaf-700 xl:px-3 xl:text-sm",
                       active || (menu && mega === menu) ? "text-leaf-700" : "text-ink",
                     )}
                   >
@@ -155,8 +155,8 @@ export function Header() {
                 </li>
               );
             })}
-            <li className="ml-auto" onMouseEnter={() => openMega(null)}>
-              <Link href="/#finder" className="flex items-center gap-1.5 rounded-full bg-leaf-50 px-3.5 py-1.5 text-sm font-bold text-leaf-700 hover:bg-leaf-100">
+            <li className="ml-auto hidden xl:block" onMouseEnter={() => openMega(null)}>
+              <Link href="/#finder" className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-leaf-50 px-3.5 py-1.5 text-sm font-bold text-leaf-700 hover:bg-leaf-100">
                 <Sparkles className="size-4" /> Plant finder quiz
               </Link>
             </li>
