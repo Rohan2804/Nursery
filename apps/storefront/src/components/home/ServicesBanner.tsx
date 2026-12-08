@@ -1,4 +1,5 @@
-import { ArrowRight, CalendarCheck, Check, Building2 } from "lucide-react";
+import { Illustration } from "@/components/site/Illustration";
+import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { img, IMAGES } from "@/lib/utils";
@@ -6,7 +7,7 @@ import { img, IMAGES } from "@/lib/utils";
 const CARDS = [
   {
     href: "/rent-plants",
-    icon: Building2,
+    art: "office" as const,
     tag: "New",
     title: "Rent a plant",
     body: "Offices, events and homes. We deliver, style, maintain and swap — you just enjoy the green.",
@@ -16,7 +17,7 @@ const CARDS = [
   },
   {
     href: "/garden-maintenance",
-    icon: CalendarCheck,
+    art: "gardener" as const,
     title: "Garden maintenance",
     body: "Trained gardeners for balconies, terraces and gardens — pruning, feeding, pest care and repotting.",
     points: ["One-time visits from ₹699", "Monthly & quarterly care plans", "Book a slot online in 2 minutes"],
@@ -33,13 +34,11 @@ export function ServicesBanner() {
       </h2>
       <p className="mt-1 text-sm text-muted">Beyond the pot — let our team bring and keep the green for you.</p>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        {CARDS.map(({ href, icon: Icon, tag, title, body, points, cta, image }) => (
+        {CARDS.map(({ href, art, tag, title, body, points, cta, image }) => (
           <Link key={href} href={href} className="group grid overflow-hidden rounded-3xl border border-line bg-leaf-50 transition-shadow hover:shadow-lift sm:grid-cols-[1.15fr_1fr]">
             <div className="flex flex-col p-6 lg:p-8">
               <span className="flex items-center gap-2">
-                <span className="grid size-10 place-items-center rounded-xl bg-leaf-700 text-white">
-                  <Icon className="size-5" />
-                </span>
+                <Illustration name={art} className="size-14" />
                 {tag && <span className="rounded bg-sun px-2 py-0.5 text-[0.65rem] font-bold uppercase">{tag}</span>}
               </span>
               <h3 className="mt-4 text-xl font-bold text-ink">{title}</h3>

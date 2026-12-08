@@ -1,4 +1,4 @@
-import { Leaf, MessageSquareText, Repeat, Truck } from "lucide-react";
+import { Illustration } from "@/components/site/Illustration";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RentalPlanner } from "@/components/services/RentalPlanner";
@@ -16,10 +16,10 @@ export const metadata = pageMetadata({
 });
 
 const STEPS = [
-  { icon: MessageSquareText, title: "Tell us about your space", body: "Build a quote here or book a free site visit." },
-  { icon: Leaf, title: "We design & deliver", body: "Plants, planters and styling — set up in a day." },
-  { icon: Repeat, title: "We keep it thriving", body: "Regular care visits and free swaps if a plant struggles." },
-  { icon: Truck, title: "Refresh or return", body: "Seasonal swaps, easy upgrades, hassle-free pick-up." },
+  { art: "clipboard" as const, title: "Tell us about your space", body: "Build a quote here or book a free site visit." },
+  { art: "truck" as const, title: "We design & deliver", body: "Plants, planters and styling — set up in a day." },
+  { art: "water" as const, title: "We keep it thriving", body: "Regular care visits and free swaps if a plant struggles." },
+  { art: "swap" as const, title: "Refresh or return", body: "Seasonal swaps, easy upgrades, hassle-free pick-up." },
 ];
 
 const FAQS = [
@@ -75,11 +75,11 @@ export default function RentPlantsPage() {
       <section className="container-x pt-16">
         <h2 className="section-title">How plant rental works</h2>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(({ icon: Icon, title, body }, i) => (
+          {STEPS.map(({ art, title, body }, i) => (
             <li key={title} className="rounded-2xl bg-leaf-50 p-6">
               <span className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-full bg-leaf-700 text-sm font-bold text-white">{i + 1}</span>
-                <Icon className="size-5 text-leaf-700" />
+                <Illustration name={art} className="size-12" />
               </span>
               <p className="mt-4 font-semibold">{title}</p>
               <p className="mt-1 text-sm text-muted">{body}</p>

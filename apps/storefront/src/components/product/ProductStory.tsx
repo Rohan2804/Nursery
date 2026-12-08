@@ -1,7 +1,7 @@
 "use client";
 
+import { Illustration } from "@/components/site/Illustration";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Droplets, PawPrint, Sun, Thermometer, Wind } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { FadeUp, RevealText, SectionLabel } from "@/components/ui/RevealText";
@@ -20,22 +20,22 @@ export function ProductStory({ product, details }: { product: Product; details: 
 
   const tiles = [
     {
-      icon: Sun,
+      art: "light" as const,
       label: "Light",
       value: lightCopy[product.light[0]].label,
       body: lightCopy[product.light[product.light.length - 1]].body,
       meter: <Meter total={4} from={minLight} to={maxLight} />,
     },
-    { icon: Droplets, label: "Water", value: ["Sparingly", "Moderately", "Generously"][details.waterLevel - 1], body: details.water, meter: <Meter total={3} from={1} to={details.waterLevel} /> },
-    { icon: Wind, label: "Humidity", value: ["Any", "Moderate", "High"][details.humidityLevel - 1], body: details.humidity, meter: <Meter total={3} from={1} to={details.humidityLevel} /> },
+    { art: "drop" as const, label: "Water", value: ["Sparingly", "Moderately", "Generously"][details.waterLevel - 1], body: details.water, meter: <Meter total={3} from={1} to={details.waterLevel} /> },
+    { art: "mist" as const, label: "Humidity", value: ["Any", "Moderate", "High"][details.humidityLevel - 1], body: details.humidity, meter: <Meter total={3} from={1} to={details.humidityLevel} /> },
     {
-      icon: PawPrint,
+      art: "pet" as const,
       label: "Pets",
       value: product.petSafe ? "Pet safe" : "Not pet safe",
       body: product.petSafe ? "Non-toxic to cats and dogs." : "Place out of reach of curious pets.",
       meter: <Meter total={1} from={1} to={product.petSafe ? 1 : 0} />,
     },
-    { icon: Thermometer, label: "Climate", value: details.temperature, body: `Native to ${details.origin.toLowerCase().replace(/^the /, "")}.`, meter: null },
+    { art: "thermometer" as const, label: "Climate", value: details.temperature, body: `Native to ${details.origin.toLowerCase().replace(/^the /, "")}.`, meter: null },
   ];
 
   return (
@@ -51,10 +51,10 @@ export function ProductStory({ product, details }: { product: Product; details: 
           ]}
         />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-line bg-leaf-50 sm:grid-cols-2 lg:grid-cols-5">
-          {tiles.map(({ icon: Icon, label, value, body, meter }, i) => (
+          {tiles.map(({ art, label, value, body, meter }, i) => (
             <FadeUp key={label} delay={i * 0.06} className="flex flex-col bg-white p-7">
               <div className="flex items-center justify-between">
-                <Icon className="size-6 text-leaf-700" strokeWidth={1.4} />
+                <Illustration name={art} className="size-12" />
                 {meter}
               </div>
               <p className="eyebrow mt-10 text-muted">{label}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PreferenceIcon } from "@/components/site/PreferenceIcon";
 import { productsInCollection } from "@vanam/catalog";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Image from "next/image";
@@ -26,9 +27,7 @@ export function Preferences() {
           return (
             <Link key={p.slug} href={`/collections/${p.slug}`} className="group relative flex min-h-[150px] overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-lift">
               <div className="relative z-[1] flex flex-1 flex-col p-4">
-                <span className="text-2xl" aria-hidden>
-                  {p.emoji}
-                </span>
+                <PreferenceIcon name={p.icon} className="size-12" />
                 <span className="mt-auto block font-display text-base font-semibold text-ink">{p.label}</span>
                 <span className="block text-xs text-muted">{p.note}</span>
                 <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-leaf-700">

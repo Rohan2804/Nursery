@@ -1,8 +1,9 @@
 "use client";
 
+import { Illustration } from "@/components/site/Illustration";
 import { sizeOptions, type Product, type SizeId } from "@vanam/catalog";
 import { AnimatePresence, motion } from "framer-motion";
-import { Building2, Check, CheckCircle2, Home, Minus, PartyPopper, Plus, Trash2 } from "lucide-react";
+import { Check, CheckCircle2, Home, Minus, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -24,7 +25,7 @@ import { cn, formatINR, img } from "@/lib/utils";
 type Line = { id: string; size: SizeId; qty: number };
 type Contact = { name: string; company: string; phone: string; email: string; city: string; start: string; notes: string };
 
-const ICONS: Record<RentalSegment, typeof Building2> = { office: Building2, event: PartyPopper, home: Home };
+const ART = { office: "office", event: "event", home: "home" } as const satisfies Record<RentalSegment, string>;
 
 /** Segment tabs → rates & perks → pick plants into a quote → request it. */
 export function RentalPlanner() {
@@ -112,8 +113,7 @@ export function RentalPlanner() {
         <h2 className="section-title">Who is the green for?</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-3" role="tablist">
           {(Object.keys(rentalSegments) as RentalSegment[]).map((s) => {
-            const Icon = ICONS[s];
-            const on = s === segment;
+                        const on = s === segment;
             return (
               <button
                 key={s}
@@ -122,9 +122,7 @@ export function RentalPlanner() {
                 onClick={() => switchSegment(s)}
                 className={cn("flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition-colors", on ? "border-leaf-700 bg-leaf-50" : "border-line hover:border-leaf-600/50")}
               >
-                <span className={cn("grid size-12 shrink-0 place-items-center rounded-xl", on ? "bg-leaf-700 text-white" : "bg-leaf-50 text-leaf-700")}>
-                  <Icon className="size-6" />
-                </span>
+                <Illustration name={ART[s]} className="size-14 shrink-0" />
                 <span>
                   <span className="block font-semibold">{rentalSegments[s].label}</span>
                   <span className="text-xs text-muted">

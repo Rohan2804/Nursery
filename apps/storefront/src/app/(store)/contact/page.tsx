@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Illustration } from "@/components/site/Illustration";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/PageHeader";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -13,10 +13,10 @@ export const metadata = pageMetadata({
 });
 
 const channels = [
-  { icon: MessageCircle, title: "WhatsApp", body: "Fastest for plant-care help — send a photo.", value: "Chat with a plant doctor", href: site.whatsapp },
-  { icon: Phone, title: "Call", body: site.hours, value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
-  { icon: Mail, title: "Email", body: "For orders, invoices and partnerships.", value: site.email, href: `mailto:${site.email}` },
-  { icon: MapPin, title: "Visit", body: site.address.join(", "), value: "Plan your visit", href: "/visit" },
+  { art: "chat" as const, title: "WhatsApp", body: "Fastest for plant-care help — send a photo.", value: "Chat with a plant doctor", href: site.whatsapp },
+  { art: "phone" as const, title: "Call", body: site.hours, value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+  { art: "mail" as const, title: "Email", body: "For orders, invoices and partnerships.", value: site.email, href: `mailto:${site.email}` },
+  { art: "pin" as const, title: "Visit", body: site.address.join(", "), value: "Plan your visit", href: "/visit" },
 ];
 
 export default function ContactPage() {
@@ -43,14 +43,14 @@ export default function ContactPage() {
       />
 
       <section className="container-x grid gap-4 pb-20 sm:grid-cols-2 lg:grid-cols-4">
-        {channels.map(({ icon: Icon, title, body, value, href }, i) => (
+        {channels.map(({ art, title, body, value, href }, i) => (
           <FadeUp key={title} delay={i * 0.05}>
             <a
               href={href}
               {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
               className="group flex h-full flex-col rounded-[28px] border border-line p-7 transition-colors hover:border-leaf-700 hover:bg-white"
             >
-              <Icon className="size-6 text-leaf-700" />
+              <Illustration name={art} className="size-16" />
               <h2 className="mt-10 text-lg font-semibold">{title}</h2>
               <p className="mt-2 flex-1 text-sm text-ink/60">{body}</p>
               <p className="mt-6 text-sm font-semibold transition-colors group-hover:text-leaf-700">{value} →</p>

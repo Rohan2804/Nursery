@@ -1,5 +1,6 @@
 "use client";
 
+import { PreferenceIcon } from "@/components/site/PreferenceIcon";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Heart, Menu, ShoppingCart, Sparkles, Truck, User, X } from "lucide-react";
 import Image from "next/image";
@@ -244,9 +245,7 @@ function PreferencesMenu() {
     <div className="container-x grid grid-cols-3 gap-3 py-8 xl:grid-cols-6">
       {preferences.map((p) => (
         <Link key={p.slug} href={`/collections/${p.slug}`} className="rounded-2xl border border-line p-4 transition-colors hover:border-leaf-600 hover:bg-leaf-50">
-          <span className="text-2xl" aria-hidden>
-            {p.emoji}
-          </span>
+          <PreferenceIcon name={p.icon} className="size-12" />
           <p className="mt-2 font-semibold">{p.label}</p>
           <p className="text-xs text-muted">{p.note}</p>
         </Link>
@@ -295,8 +294,8 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               <p className="eyebrow mt-6 px-3 text-muted">Shop by preference</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {preferences.map((p) => (
-                  <Link key={p.slug} href={`/collections/${p.slug}`} onClick={onClose} className="rounded-xl border border-line p-3 text-sm font-semibold">
-                    <span aria-hidden>{p.emoji}</span> {p.label}
+                  <Link key={p.slug} href={`/collections/${p.slug}`} onClick={onClose} className="flex items-center gap-2 rounded-xl border border-line p-2.5 text-sm font-semibold">
+                    <PreferenceIcon name={p.icon} className="size-8 shrink-0" /> {p.label}
                   </Link>
                 ))}
               </div>

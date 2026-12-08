@@ -1,4 +1,5 @@
-import { Car, Clock, Coffee, MapPin, Phone, Sprout, Trees, Users } from "lucide-react";
+import { Illustration } from "@/components/site/Illustration";
+import { Clock, Phone, Users } from "lucide-react";
 import Image from "next/image";
 import { PageHeader } from "@/components/site/PageHeader";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -16,10 +17,10 @@ export const metadata = pageMetadata({
 });
 
 const zones = [
-  { icon: Trees, title: "The tropical greenhouse", body: "Monstera, philodendron and calathea under a misted glass roof.", image: IMAGES.greenhouse },
-  { icon: Sprout, title: "Propagation houses", body: "Watch cuttings root and seedlings sprout — the start of every plant we sell.", image: IMAGES.succulentsTexture },
-  { icon: MapPin, title: "Open-soil beds", body: "Outdoor plants, topiary and fruit trees raised under real sky.", image: IMAGES.gardenPath },
-  { icon: Coffee, title: "The potting café", body: "Chai, repotting benches and planters to choose from.", image: IMAGES.plantShop },
+  { art: "greenhouse" as const, title: "The tropical greenhouse", body: "Monstera, philodendron and calathea under a misted glass roof.", image: IMAGES.greenhouse },
+  { art: "beginners" as const, title: "Propagation houses", body: "Watch cuttings root and seedlings sprout — the start of every plant we sell.", image: IMAGES.succulentsTexture },
+  { art: "trowel" as const, title: "Open-soil beds", body: "Outdoor plants, topiary and fruit trees raised under real sky.", image: IMAGES.gardenPath },
+  { art: "cup" as const, title: "The potting café", body: "Chai, repotting benches and planters to choose from.", image: IMAGES.plantShop },
 ];
 
 const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -50,7 +51,7 @@ export default function VisitPage() {
 
       <section className="container-x grid gap-6 pb-24 lg:grid-cols-3">
         <FadeUp className="rounded-[28px] border border-line p-8">
-          <MapPin className="size-6 text-leaf-700" />
+          <Illustration name="pin" className="size-16" />
           <h2 className="mt-8 text-lg font-semibold">Find us</h2>
           <address className="mt-4 space-y-1 not-italic text-ink/70">
             {site.address.map((l) => (
@@ -62,7 +63,7 @@ export default function VisitPage() {
           </a>
         </FadeUp>
         <FadeUp delay={0.06} className="rounded-[28px] border border-line p-8">
-          <Clock className="size-6 text-leaf-700" />
+          <Illustration name="clock" className="size-16" />
           <h2 className="mt-8 text-lg font-semibold">Opening hours</h2>
           <dl className="mt-4 space-y-2 text-sm">
             {week.map((d) => (
@@ -74,7 +75,7 @@ export default function VisitPage() {
           </dl>
         </FadeUp>
         <FadeUp delay={0.12} className="rounded-[28px] border border-line p-8">
-          <Car className="size-6 text-leaf-700" />
+          <Illustration name="car" className="size-16" />
           <h2 className="mt-8 text-lg font-semibold">Good to know</h2>
           <ul className="mt-4 space-y-3 text-sm text-ink/70">
             <li>Free parking for 60 cars, plus space for tempos to load large plants.</li>
@@ -91,12 +92,12 @@ export default function VisitPage() {
       <section className="container-x pb-24">
         <SectionLabel index="01">What you&rsquo;ll see</SectionLabel>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {zones.map(({ icon: Icon, title, body, image }, i) => (
+          {zones.map(({ art, title, body, image }, i) => (
             <FadeUp key={title} delay={i * 0.06} className="group relative aspect-[16/11] overflow-hidden rounded-[28px]">
               <Image src={img(image)} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8">
-                <Icon className="size-6 text-white" />
+                <Illustration name={art} className="size-14" />
                 <h3 className="mt-3 text-xl font-semibold text-white">{title}</h3>
                 <p className="mt-1 max-w-md text-sm text-white/85">{body}</p>
               </div>

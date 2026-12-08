@@ -1,3 +1,4 @@
+import type { PreferenceIconName } from "@/components/site/PreferenceIcon";
 // Brand configuration — change the name, story, contact details and domain here.
 export const site = {
   name: "Nakshatra",
@@ -42,13 +43,13 @@ export const nav = [
 
 /** Preference-led shopping — shown in the header, homepage and shop. */
 export const preferences = [
-  { slug: "easy-care-plants", label: "For beginners", note: "Forgiving, hard-to-kill plants", emoji: "🌱" },
-  { slug: "pet-friendly-plants", label: "Pet friendly", note: "Safe around cats and dogs", emoji: "🐾" },
-  { slug: "low-light-plants", label: "Low light", note: "Dim rooms and corridors", emoji: "🌙" },
-  { slug: "air-purifying-plants", label: "Air purifying", note: "Fresher-feeling rooms", emoji: "🍃" },
-  { slug: "full-sun-plants", label: "Sunny balconies", note: "Love direct sunshine", emoji: "☀️" },
-  { slug: "plant-gifts", label: "Gifting", note: "Wrapped with a hand-written note", emoji: "🎁" },
-] as const;
+  { slug: "easy-care-plants", label: "For beginners", note: "Forgiving, hard-to-kill plants", icon: "beginners" },
+  { slug: "pet-friendly-plants", label: "Pet friendly", note: "Safe around cats and dogs", icon: "pet" },
+  { slug: "low-light-plants", label: "Low light", note: "Dim rooms and corridors", icon: "lowLight" },
+  { slug: "air-purifying-plants", label: "Air purifying", note: "Fresher-feeling rooms", icon: "air" },
+  { slug: "full-sun-plants", label: "Sunny balconies", note: "Love direct sunshine", icon: "sun" },
+  { slug: "plant-gifts", label: "Gifting", note: "Wrapped with a hand-written note", icon: "gift" },
+] as const satisfies readonly { slug: string; label: string; note: string; icon: PreferenceIconName }[];
 
 export const footerNav = [
   {

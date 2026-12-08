@@ -1,4 +1,4 @@
-import { Bug, CalendarCheck, Droplets, MessageCircle, Scissors, Shovel, Sprout, Trash2, UserCheck } from "lucide-react";
+import { Illustration } from "@/components/site/Illustration";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MaintenancePlansAndBooking } from "@/components/services/MaintenancePlans";
@@ -17,18 +17,18 @@ export const metadata = pageMetadata({
 });
 
 const INCLUDED = [
-  { icon: Scissors, title: "Pruning & shaping", body: "Dead leaves and leggy growth trimmed for healthy new shoots." },
-  { icon: Shovel, title: "Weeding & soil care", body: "Weeds removed, soil loosened and aerated." },
-  { icon: Sprout, title: "Feeding", body: "Organic fertiliser matched to the season." },
-  { icon: Bug, title: "Pest check", body: "Early detection and organic treatment of pests." },
-  { icon: Droplets, title: "Watering advice", body: "A watering schedule for each plant, sent on WhatsApp." },
-  { icon: Trash2, title: "Clean-up", body: "We leave your space neater than we found it." },
+  { art: "shears" as const, title: "Pruning & shaping", body: "Dead leaves and leggy growth trimmed for healthy new shoots." },
+  { art: "trowel" as const, title: "Weeding & soil care", body: "Weeds removed, soil loosened and aerated." },
+  { art: "feed" as const, title: "Feeding", body: "Organic fertiliser matched to the season." },
+  { art: "pest" as const, title: "Pest check", body: "Early detection and organic treatment of pests." },
+  { art: "water" as const, title: "Watering advice", body: "A watering schedule for each plant, sent on WhatsApp." },
+  { art: "broom" as const, title: "Clean-up", body: "We leave your space neater than we found it." },
 ];
 
 const STEPS = [
-  { icon: CalendarCheck, title: "Book online", body: "Pick a plan, date and time slot." },
-  { icon: UserCheck, title: "Meet your gardener", body: "A trained, verified gardener arrives on time with tools and supplies." },
-  { icon: MessageCircle, title: "Get a care report", body: "Before-and-after photos and tips on WhatsApp after each visit." },
+  { art: "calendar" as const, title: "Book online", body: "Pick a plan, date and time slot." },
+  { art: "gardener" as const, title: "Meet your gardener", body: "A trained, verified gardener arrives on time with tools and supplies." },
+  { art: "chat" as const, title: "Get a care report", body: "Before-and-after photos and tips on WhatsApp after each visit." },
 ];
 
 const FAQS = [
@@ -78,11 +78,9 @@ export default function GardenMaintenancePage() {
       <section className="container-x pt-16">
         <h2 className="section-title">What every visit includes</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {INCLUDED.map(({ icon: Icon, title, body }) => (
+          {INCLUDED.map(({ art, title, body }) => (
             <div key={title} className="flex gap-4 rounded-2xl border border-line p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-leaf-50 text-leaf-700">
-                <Icon className="size-5" />
-              </span>
+              <Illustration name={art} className="size-14 shrink-0" />
               <span>
                 <span className="block font-semibold">{title}</span>
                 <span className="text-sm text-muted">{body}</span>
@@ -95,11 +93,11 @@ export default function GardenMaintenancePage() {
       <section className="container-x pt-16">
         <h2 className="section-title">How it works</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, body }, i) => (
+          {STEPS.map(({ art, title, body }, i) => (
             <li key={title} className="rounded-2xl bg-leaf-50 p-6">
               <span className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-full bg-leaf-700 text-sm font-bold text-white">{i + 1}</span>
-                <Icon className="size-5 text-leaf-700" />
+                <Illustration name={art} className="size-12" />
               </span>
               <p className="mt-4 font-semibold">{title}</p>
               <p className="mt-1 text-sm text-muted">{body}</p>

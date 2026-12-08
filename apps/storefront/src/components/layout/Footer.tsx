@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Clock, Headphones, Leaf, Mail, MapPin, Phone, ShieldCheck, Truck } from "lucide-react";
+import { Illustration } from "@/components/site/Illustration";
+import { Check, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { footerNav, site } from "@/lib/site";
@@ -8,10 +9,10 @@ import { formatINR } from "@/lib/utils";
 import { Logo } from "./Header";
 
 const TRUST = [
-  { icon: Truck, title: "Pan-India delivery", body: `Free above ${formatINR(site.freeDeliveryAbove)}` },
-  { icon: ShieldCheck, title: "30-day guarantee", body: "Healthy plants, or we replace them" },
-  { icon: Leaf, title: "Nursery grown", body: `Raised by us since ${site.established}` },
-  { icon: Headphones, title: "Plant experts", body: "Help on WhatsApp, for life" },
+  { art: "truck" as const, title: "Pan-India delivery", body: `Free above ${formatINR(site.freeDeliveryAbove)}` },
+  { art: "shield" as const, title: "30-day guarantee", body: "Healthy plants, or we replace them" },
+  { art: "beginners" as const, title: "Nursery grown", body: `Raised by us since ${site.established}` },
+  { art: "chat" as const, title: "Plant experts", body: "Help on WhatsApp, for life" },
 ];
 
 export function Footer() {
@@ -22,11 +23,9 @@ export function Footer() {
     <footer className="mt-16 bg-leaf-900 text-white/80">
       <div className="border-b border-white/10">
         <div className="container-x grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST.map(({ icon: Icon, title, body }) => (
+          {TRUST.map(({ art, title, body }) => (
             <div key={title} className="flex items-center gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/10">
-                <Icon className="size-5 text-white" />
-              </span>
+              <Illustration name={art} className="size-14 shrink-0" />
               <span>
                 <span className="block font-semibold text-white">{title}</span>
                 <span className="text-sm">{body}</span>
