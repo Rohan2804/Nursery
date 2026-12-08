@@ -1,3 +1,4 @@
+import { GardenStore } from "@/components/home/GardenStore";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
 import { GuidesTeaser } from "@/components/home/GuidesTeaser";
 import { HeroBanner } from "@/components/home/HeroBanner";
@@ -16,6 +17,7 @@ export default function Home() {
       <CategoryCircles />
       <TrustStrip />
       <BestsellerRail />
+      <GardenStore />
       <Preferences />
       <ServicesBanner />
       <CollectionRail slug="easy-care-plants" title="Perfect for beginners" subtitle="Forgiving plants that thrive even if you forget to water" />

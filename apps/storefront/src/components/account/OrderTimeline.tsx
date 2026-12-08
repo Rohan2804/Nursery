@@ -1,5 +1,7 @@
 "use client";
 
+import { supplyPathById } from "@/lib/supplies";
+import { ProductThumb } from "@/components/shop/ProductThumb";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import Image from "next/image";
@@ -46,9 +48,9 @@ export function OrderTimeline({ order }: { order: SavedOrder }) {
         {order.lines.map((l) => (
           <li key={`${l.id}-${l.size}-${l.planter}`} className="flex items-center gap-4">
             <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-leaf-50">
-              <Image src={img(l.image)} alt={l.name} fill sizes="56px" className="object-cover" />
+              <ProductThumb image={l.image} alt={l.name} sizes="56px" />
             </div>
-            <Link href={`/plants/${l.id}`} className="flex-1 font-display text-lg hover:text-leaf-700">
+            <Link href={supplyPathById(l.id) ?? `/plants/${l.id}`} className="flex-1 font-display text-lg hover:text-leaf-700">
               {l.name} <span className="font-sans text-xs text-ink/50">× {l.qty}</span>
             </Link>
             <span className="text-sm">{formatINR(l.price * l.qty)}</span>

@@ -9,7 +9,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/providers/CartProvider";
 import { useCatalog } from "@/components/providers/CatalogProvider";
-import { nav, preferences, site } from "@/lib/site";
+import { nav, preferences, site, utilityNav } from "@/lib/site";
+import { Illustration } from "@/components/site/Illustration";
+import { supplyCategories } from "@/lib/supplies";
 import { cn, formatINR, img } from "@/lib/utils";
 import { HeaderSearch } from "./HeaderSearch";
 
@@ -40,7 +42,7 @@ export function Logo({ light }: { light?: boolean }) {
 export function Header() {
   const { count, open, subtotal, wishlist } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mega, setMega] = useState<null | "plants" | "preferences">(null);
+  const [mega, setMega] = useState<null | "plants" | "preferences" | "garden">(null);
   const [offer, setOffer] = useState(0);
   const pathname = usePathname();
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -59,7 +61,7 @@ export function Header() {
     document.documentElement.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
 
-  const openMega = (m: "plants" | "preferences" | null) => {
+  const openMega = (m: "plants" | "preferences" | "garden" | null) => {
     clearTimeout(closeTimer.current);
     setMega(m);
   };
@@ -87,12 +89,11 @@ export function Header() {
             </AnimatePresence>
           </div>
           <nav className="hidden items-center gap-5 font-semibold text-white/85 md:flex" aria-label="Utility">
-            <Link href="/track-order" className="hover:text-white">
-              Track order
-            </Link>
-            <Link href="/visit" className="hover:text-white">
-              Visit nursery
-            </Link>
+            {utilityNav.map((u) => (
+              <Link key={u.href} href={u.href} className={cn("hover:text-white", u.href === "/landscaping" || u.href === "/care-guides" ? "hidden lg:inline" : "")}>
+                {u.label}
+              </Link>
+            ))}
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">
               {site.phone}
             </a>
@@ -174,7 +175,7 @@ export function Header() {
               onMouseEnter={() => openMega(mega)}
               className="absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-lift lg:block"
             >
-              {mega === "plants" ? <PlantsMenu /> : <PreferencesMenu />}
+              {mega === "plants" ? <PlantsMenu /> : mega === "garden" ? <GardenMenu /> : <PreferencesMenu />}
             </motion.div>
           )}
         </AnimatePresence>
@@ -240,6 +241,29 @@ function PlantsMenu() {
   );
 }
 
+function GardenMenu() {
+  return (
+    <div className="container-x py-7">
+      <div className="grid grid-cols-4 gap-3">
+        {supplyCategories.map((c) => (
+          <Link key={c.slug} href={`/shop/${c.slug}`} className="group flex items-center gap-3 rounded-2xl border border-line p-3 transition-colors hover:border-leaf-600 hover:bg-leaf-50">
+            <span className="grid size-14 shrink-0 place-items-center rounded-xl" style={{ background: c.tint }}>
+              <Illustration name={c.art} className="size-11" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-semibold group-hover:text-leaf-700">{c.label}</span>
+              <span className="block truncate text-xs text-muted">{c.blurb}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      <Link href="/shop" className="mt-4 inline-block text-sm font-bold text-leaf-700 hover:underline">
+        Visit the garden store →
+      </Link>
+    </div>
+  );
+}
+
 function PreferencesMenu() {
   return (
     <div className="container-x grid grid-cols-3 gap-3 py-8 xl:grid-cols-6">
@@ -291,6 +315,14 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                   </li>
                 ))}
               </ul>
+              <p className="eyebrow mt-6 px-3 text-muted">Garden store</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {supplyCategories.map((c) => (
+                  <Link key={c.slug} href={`/shop/${c.slug}`} onClick={onClose} className="flex items-center gap-2 rounded-xl border border-line p-2.5 text-sm font-semibold">
+                    <Illustration name={c.art} className="size-8 shrink-0" /> {c.short}
+                  </Link>
+                ))}
+              </div>
               <p className="eyebrow mt-6 px-3 text-muted">Shop by preference</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {preferences.map((p) => (
@@ -311,6 +343,12 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 </Link>
                 <Link href="/contact" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
                   Help
+                </Link>
+                <Link href="/landscaping" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
+                  Landscaping
+                </Link>
+                <Link href="/care-guides" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
+                  Care guides
                 </Link>
               </div>
             </nav>

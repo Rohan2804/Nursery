@@ -1,5 +1,8 @@
 "use client";
 
+import { isSupply, productHref, supplies, supplyCategories, supplyCategory } from "@/lib/supplies";
+import { Illustration } from "@/components/site/Illustration";
+import { ProductThumb } from "@/components/shop/ProductThumb";
 import { BookOpen, FolderOpen, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +10,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useCatalog } from "@/components/providers/CatalogProvider";
 import { guides } from "@/lib/guides";
-import { formatINR, img } from "@/lib/utils";
+import { cn, formatINR, img } from "@/lib/utils";
 
 const POPULAR = ["Monstera", "Snake plant", "Pet friendly", "Low light", "Orchid", "Bonsai"];
 
@@ -48,7 +51,8 @@ export function HeaderSearch() {
     const query = q.trim();
     if (!query) return null;
     return {
-      plants: products.filter((p) => matches(`${p.name} ${p.botanical} ${p.badge ?? ""}`, query)).slice(0, 5),
+      plants: [...products, ...supplies].filter((p) => matches(`${p.name} ${p.botanical} ${p.badge ?? ""} ${isSupply(p) ? supplyCategory(p.category)?.label : ""}`, query)).slice(0, 5),
+      stores: supplyCategories.filter((c) => matches(`${c.label} ${c.short} ${c.blurb}`, query)).slice(0, 3),
       collections: collections.filter((c) => matches(`${c.title} ${c.short}`, query)).slice(0, 3),
       guides: guides.filter((g) => matches(g.title, query)).slice(0, 2),
     };
@@ -60,7 +64,7 @@ export function HeaderSearch() {
     router.push(`/plants?q=${encodeURIComponent(term.trim())}`);
   };
 
-  const empty = results && !results.plants.length && !results.collections.length && !results.guides.length;
+  const empty = results && !results.plants.length && !results.stores.length && !results.collections.length && !results.guides.length;
 
   return (
     <div ref={box} className="relative">
@@ -129,13 +133,13 @@ export function HeaderSearch() {
                 <ul>
                   {results.plants.map((p) => (
                     <li key={p.id}>
-                      <Link href={`/plants/${p.id}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-leaf-50">
+                      <Link href={productHref(p)} className="flex items-center gap-3 rounded-xl p-2 hover:bg-leaf-50">
                         <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-leaf-50">
-                          <Image src={img(p.image)} alt="" fill sizes="48px" className="object-cover" />
+                          <ProductThumb image={p.image} alt="" sizes="48px" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{p.name}</span>
-                          <span className="block truncate text-xs italic text-muted">{p.botanical}</span>
+                          <span className={cn("block truncate text-xs text-muted", !isSupply(p) && "italic")}>{p.botanical}</span>
                         </span>
                         <span className="text-sm font-bold">{formatINR(p.price)}</span>
                       </Link>
@@ -143,8 +147,15 @@ export function HeaderSearch() {
                   ))}
                 </ul>
               )}
-              {(results.collections.length > 0 || results.guides.length > 0) && (
+              {(results.stores.length > 0 || results.collections.length > 0 || results.guides.length > 0) && (
                 <ul className="space-y-1 border-t border-line pt-3">
+                  {results.stores.map((c) => (
+                    <li key={c.slug}>
+                      <Link href={`/shop/${c.slug}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-leaf-50">
+                        <Illustration name={c.art} className="size-5" /> {c.label}
+                      </Link>
+                    </li>
+                  ))}
                   {results.collections.map((c) => (
                     <li key={c.slug}>
                       <Link href={`/collections/${c.slug}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-leaf-50">

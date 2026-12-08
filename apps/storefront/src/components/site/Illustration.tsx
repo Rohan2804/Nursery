@@ -292,6 +292,65 @@ const drawings = {
     </>
   ),
 
+  // ——— Garden store ———
+  pots: (
+    <>
+      <path d="M7 24h18l-2.5 14a2 2 0 0 1-2 1.6h-9a2 2 0 0 1-2-1.6Z" {...l} fill={POT} />
+      <rect x="5.5" y="20" width="21" height="5" rx="1.5" {...l} fill={POT} />
+      <path d="M27 29h14l-1.6 9.6a2 2 0 0 1-2 1.4h-6.8a2 2 0 0 1-2-1.4Z" {...l} fill={PAPER} />
+      <path d="M29.5 33.5c2-1.5 4-1.5 6 0s4 1.5 5 .5" {...l} stroke={LEAF} />
+      <Leaf d="M34 29c-3-3-3-8 0-11 3 3 3 8 0 11Z" />
+      <Leaf d="M16 20c-1-5 2-9 7-10 1 5-2 9-7 10Z" fill={LEAF_LIGHT} />
+    </>
+  ),
+  soil: (
+    <>
+      <path d="M6 39c3-8 8-14 13-15 3-.5 4 1.5 6 1 3-.7 5-3 8-2 5 1.6 8 9 9 16Z" {...l} fill="#8b5e3c" />
+      <path d="M14 33l1.5-1M21 29l1-1.2M28 32l1.5-.6M33 28l1 .8M24 35l1.2-.8M36 35l1-.6" {...l} stroke="#d9b48f" />
+      <Leaf d="M24 25c-1-5 1-9 5-11 1 5-1 9-5 11Z" />
+      <path d="M24 25v-3" {...l} />
+    </>
+  ),
+  seeds: (
+    <>
+      <path d="M11 13h17l2 26H9Z" {...l} fill={CREAM} />
+      <path d="M11 13l1.5-4h14l1.5 4M12.5 19h14" {...l} />
+      <Leaf d="M19.5 33c-4-1-5-5-3-9 4 1 5 5 3 9Z" />
+      <Leaf d="M19.5 33c0-3 3-6 6-6 0 3-3 6-6 6Z" />
+      <ellipse cx="35" cy="35" rx="4" ry="5.5" transform="rotate(-25 35 35)" {...l} fill="#a86a43" />
+      <path d="M33.5 31.5c1 2 1.5 4 1 6.5" {...l} />
+      <Leaf d="M36 29.5c0-3.5 2-6 5.5-6.5 0 3.5-2 6-5.5 6.5Z" />
+    </>
+  ),
+  tools: (
+    <>
+      <path d="M15 8v14M11 8v9a4 4 0 0 0 8 0V8" {...l} stroke="#7d8a84" strokeWidth={2.2} />
+      <path d="M15 22v17" {...l} stroke="#a0714f" strokeWidth={4.5} />
+      <path d="M29 9c5 0 8 4 7 10l-2 5h-6l-2-5c-1-6 0-10 3-10Z" {...l} fill="#d5ddd8" />
+      <path d="M31 24v15" {...l} stroke={LEAF} strokeWidth={4.5} />
+      <path d="M31 13v7" {...l} />
+    </>
+  ),
+  spray: (
+    <>
+      <path d="M17 19h12v4l3 3v13a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V26l3-3Z" {...l} fill={LEAF} />
+      <path d="M19 19v-5h8v5M27 14h7l2 3h-6" {...l} fill={PAPER} />
+      <path d="M38.5 15.5l3-1.5M39 19l3 1M38.5 12l2.5-2" {...l} stroke="#4d9cbd" />
+      <rect x="17" y="29" width="12" height="7" rx="1" {...l} fill={PAPER} />
+      <Leaf d="M20 34.5c0-2.5 2-4 5-4 0 2.5-2 4-5 4Z" />
+    </>
+  ),
+  decor: (
+    <>
+      <path d="M14 18h12l3 6v12a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V24Z" {...l} fill={PAPER} />
+      <path d="M14 18c0-4 2.5-7 6-7s6 3 6 7M11 24h18" {...l} />
+      <path d="M20 33c-2 0-3-1.5-3-3.5S20 24 20 24s3 3.5 3 5.5-1 3.5-3 3.5Z" {...l} fill={SUN} />
+      <ellipse cx="35" cy="38" rx="5" ry="2.8" {...l} fill="#cfd8d3" />
+      <ellipse cx="40" cy="34" rx="3" ry="2" {...l} fill={CREAM} />
+      <ellipse cx="32" cy="33.5" rx="2.6" ry="1.8" {...l} fill="#b9c7bf" />
+    </>
+  ),
+
   // ——— Plant care ———
   light: (
     <>

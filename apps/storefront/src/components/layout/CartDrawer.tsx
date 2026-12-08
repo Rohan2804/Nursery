@@ -1,5 +1,7 @@
 "use client";
 
+import { isSupply, productHref } from "@/lib/supplies";
+import { ProductThumb } from "@/components/shop/ProductThumb";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Truck, X } from "lucide-react";
 import Image from "next/image";
@@ -103,15 +105,15 @@ export function CartDrawer() {
                         className="flex gap-4"
                       >
                         <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-ink/5">
-                          <Image src={img(product.image)} alt={product.name} fill sizes="96px" className="object-cover" />
+                          <ProductThumb image={product.image} alt={product.name} sizes="96px" />
                         </div>
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <Link href={`/plants/${product.id}`} onClick={close} className="text-[0.95rem] font-semibold leading-snug hover:text-leaf-700">
+                              <Link href={productHref(product)} onClick={close} className="text-[0.95rem] font-semibold leading-snug hover:text-leaf-700">
                                 {product.name}
                               </Link>
-                              <p className="mt-0.5 text-xs text-ink/55">{variantLabel(product, size, planter, planters)}</p>
+                              <p className="mt-0.5 text-xs text-ink/55">{isSupply(product) ? product.unit : variantLabel(product, size, planter, planters)}</p>
                             </div>
                             <p className="font-semibold">{formatINR(price * qty)}</p>
                           </div>

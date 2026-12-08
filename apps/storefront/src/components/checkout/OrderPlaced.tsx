@@ -1,5 +1,7 @@
 "use client";
 
+import { isSupply } from "@/lib/supplies";
+import { ProductThumb } from "@/components/shop/ProductThumb";
 import { motion } from "framer-motion";
 import { CalendarDays, Mail, MessageCircle } from "lucide-react";
 import Image from "next/image";
@@ -71,13 +73,13 @@ export function OrderPlaced({ order, slotLabel, email }: { order: Order; slotLab
             {order.lines.map((l) => (
               <li key={l.key} className="flex items-center gap-4">
                 <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-leaf-50">
-                  <Image src={img(l.product.image)} alt={l.product.name} fill sizes="56px" className="object-cover" />
+                  <ProductThumb image={l.product.image} alt={l.product.name} sizes="56px" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display text-lg leading-tight">
                     {l.product.name} <span className="font-sans text-xs text-ink/50">× {l.qty}</span>
                   </p>
-                  <p className="text-xs text-ink/50">{variantLabel(l.product, l.size, l.planter, planters)}</p>
+                  <p className="text-xs text-ink/50">{isSupply(l.product) ? l.product.unit : variantLabel(l.product, l.size, l.planter, planters)}</p>
                 </div>
                 <p className="text-sm">{formatINR(l.price * l.qty)}</p>
               </li>

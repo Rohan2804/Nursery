@@ -33,12 +33,21 @@ export const site = {
 
 export const nav = [
   { label: "Plants", href: "/plants", menu: "plants" },
+  { label: "Pots & Planters", href: "/shop/pots-planters" },
+  { label: "Seeds", href: "/shop/seeds" },
+  { label: "Garden Care", href: "/shop", menu: "garden" },
   { label: "Shop by preference", href: "/#preferences", menu: "preferences" },
   { label: "Gifting", href: "/collections/plant-gifts" },
   { label: "Rent Plants", href: "/rent-plants", badge: "New" },
   { label: "Garden Maintenance", href: "/garden-maintenance" },
+] as const;
+
+/** Secondary links shown in the slim top bar (and the mobile menu). */
+export const utilityNav = [
   { label: "Landscaping", href: "/landscaping" },
-  { label: "Care Guides", href: "/care-guides" },
+  { label: "Care guides", href: "/care-guides" },
+  { label: "Track order", href: "/track-order" },
+  { label: "Visit nursery", href: "/visit" },
 ] as const;
 
 /** Preference-led shopping — shown in the header, homepage and shop. */

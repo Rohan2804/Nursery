@@ -1,5 +1,7 @@
 "use client";
 
+import { isSupply } from "@/lib/supplies";
+import { ProductThumb } from "@/components/shop/ProductThumb";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -476,13 +478,13 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
           <li key={l.key} className="flex items-center gap-4">
             <div className="relative shrink-0">
               <div className={cn("relative size-20 overflow-hidden rounded-2xl", dark ? "bg-white" : "bg-ink/5")}>
-                <Image src={img(l.product.image)} alt={l.product.name} fill sizes="80px" className="object-cover" />
+                <ProductThumb image={l.product.image} alt={l.product.name} sizes="80px" />
               </div>
               <span className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-leaf-700 text-xs font-bold text-white">{l.qty}</span>
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-xl leading-tight">{l.product.name}</p>
-              <p className={cn("mt-0.5 text-xs", muted)}>{variantLabel(l.product, l.size, l.planter, planters)}</p>
+              <p className={cn("mt-0.5 text-xs", muted)}>{isSupply(l.product) ? l.product.unit : variantLabel(l.product, l.size, l.planter, planters)}</p>
             </div>
             <p className="text-sm font-semibold">{formatINR(l.price * l.qty)}</p>
           </li>

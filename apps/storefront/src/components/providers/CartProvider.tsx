@@ -1,5 +1,6 @@
 "use client";
 
+import { isSupply, supplies } from "@/lib/supplies";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { defaultSize, unitPrice, type Catalog, type Product, type SizeId } from "@vanam/catalog";
 import { useCatalog } from "./CatalogProvider";
@@ -70,7 +71,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const restored = (saved.lines ?? [])
         .map(({ id, size, planter, qty }) => {
           // Re-price from the live catalog; drop plants or sizes that are gone or sold out.
-          const product = catalog.products.find((p) => p.id === id);
+          const product = catalog.products.find((p) => p.id === id) ?? supplies.find((p) => p.id === id);
           if (!product || stockFor(product, size) === 0) return null;
           return makeLine(catalog, product, size, planter, Math.min(qty, stockFor(product, size)));
         })
@@ -100,7 +101,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [lines, wishlist, hydrated]);
 
   const add = useCallback((product: Product, options: AddOptions = {}) => {
-    const { size = defaultSize(product), planter = catalog.planters[0]?.id ?? "grow", qty = 1, openBag = true } = options;
+    const { size = defaultSize(product), qty = 1, openBag = true } = options;
+    // Garden-store items have no planter option.
+    const planter = isSupply(product) ? "none" : (options.planter ?? catalog.planters[0]?.id ?? "grow");
     const max = stockFor(product, size);
     if (max === 0) return;
     const line = makeLine(catalog, product, size, planter, Math.min(qty, max));
