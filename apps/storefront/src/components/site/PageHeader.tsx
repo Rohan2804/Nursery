@@ -22,7 +22,7 @@ export function PageHeader({ eyebrow, title, intro, crumbs, image, imageAlt = ""
         <div>
           <Breadcrumbs items={crumbs} light />
           <p className="eyebrow mt-5 text-leaf-700">{eyebrow}</p>
-          <h1 className="mt-2 text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight text-ink">
+          <h1 className="mt-2 text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight text-ink">
             {title.map((line, i) => (
               <span key={i}>
                 {line}

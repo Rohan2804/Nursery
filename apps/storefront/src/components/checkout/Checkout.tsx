@@ -175,7 +175,7 @@ export function Checkout() {
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink">
             <ArrowLeft className="size-4" /> Continue shopping
           </Link>
-          <h1 className="mt-4 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight">
+          <h1 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight">
             Almost <span className="text-leaf-700">home.</span>
           </h1>
 

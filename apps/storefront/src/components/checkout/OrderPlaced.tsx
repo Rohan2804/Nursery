@@ -32,7 +32,7 @@ export function OrderPlaced({ order, slotLabel, email }: { order: Order; slotLab
           Order {order.id} confirmed
         </motion.p>
 
-        <h1 className="mt-4 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight">
+        <h1 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight">
           {["Thank you,", `${order.name || "friend"}.`].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
               <motion.span

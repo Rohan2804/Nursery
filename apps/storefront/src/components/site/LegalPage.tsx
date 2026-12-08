@@ -11,7 +11,7 @@ export function LegalPage({ title, path, updated, intro, sections }: { title: st
     <main className="bg-paper text-ink">
       <div className="container-x pb-16 pt-6 lg:pt-8">
         <Breadcrumbs light items={[{ name: title, path }]} />
-        <h1 className="mt-6 max-w-4xl font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight">{title}</h1>
+        <h1 className="mt-6 max-w-4xl font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight">{title}</h1>
         <p className="mt-4 text-sm text-ink/50">Last updated {updated}</p>
         <div className="mt-8 max-w-2xl text-lg leading-relaxed text-ink/75">{intro}</div>
 

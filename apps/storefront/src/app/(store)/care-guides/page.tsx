@@ -41,7 +41,7 @@ export default function GuidesPage() {
             </div>
             <div className="flex flex-col justify-end p-8 md:p-12">
               <p className="eyebrow text-leaf-700">Latest · {lead.category}</p>
-              <h2 className="mt-5 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight transition-colors group-hover:text-leaf-700">{lead.title}</h2>
+              <h2 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight transition-colors group-hover:text-leaf-700">{lead.title}</h2>
               <p className="mt-5 text-ink/70">{lead.description}</p>
               <p className="mt-8 text-xs text-ink/50">
                 {fmt(lead.date)} · {lead.readMinutes} min read

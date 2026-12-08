@@ -109,7 +109,7 @@ export default function VisitPage() {
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-32">
             <SectionLabel index="02">Guided tours</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+            <h2 className="mt-6 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">
               Walk with a <span className="text-leaf-700">grower.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">

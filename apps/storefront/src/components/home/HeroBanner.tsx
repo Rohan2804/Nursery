@@ -65,7 +65,7 @@ export function HeroBanner() {
           <AnimatePresence mode="wait">
             <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }}>
               <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider backdrop-blur">{s.eyebrow}</p>
-              <h1 className="mt-4 text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.15]">{s.title}</h1>
+              <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.15]">{s.title}</h1>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">{s.body}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={s.cta.href} className="inline-flex h-12 items-center rounded-xl bg-white px-6 text-sm font-bold text-leaf-800 transition-colors hover:bg-leaf-50">

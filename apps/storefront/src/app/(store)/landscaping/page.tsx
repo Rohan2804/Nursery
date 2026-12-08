@@ -72,7 +72,7 @@ export default function LandscapingPage() {
           <SectionLabel index="02" className="!text-leaf-700">
             How it works
           </SectionLabel>
-          <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+          <h2 className="mt-6 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">
             From bare ground to <span className="text-leaf-700">thriving.</span>
           </h2>
           <ol className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-ink/10 bg-ink/10 md:grid-cols-4">
@@ -91,7 +91,7 @@ export default function LandscapingPage() {
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-32">
             <SectionLabel index="03">Start a project</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+            <h2 className="mt-6 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">
               Tell us about your <span className="text-leaf-700">space.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">

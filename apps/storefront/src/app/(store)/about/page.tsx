@@ -90,7 +90,7 @@ export default function AboutPage() {
 
       <section className="container-x pb-28">
         <div className="flex flex-col items-start justify-between gap-8 rounded-[32px] bg-leaf-700 p-10 text-white md:flex-row md:items-center md:p-14">
-          <h2 className="max-w-xl font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">Come walk the rows with us.</h2>
+          <h2 className="max-w-xl font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">Come walk the rows with us.</h2>
           <div className="flex flex-wrap gap-3">
             <Button href="/visit" variant="dark">
               Plan a visit

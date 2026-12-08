@@ -81,7 +81,7 @@ export default async function PlantPage({ params }: Params) {
       <Reviews product={product} />
       <section className="container-x border-t border-line py-12 lg:py-16">
         <SectionLabel index="03">Pairs well with</SectionLabel>
-        <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+        <h2 className="mt-6 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">
           Grow your <span className="text-leaf-700">corner.</span>
         </h2>
         <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 xl:grid-cols-4">

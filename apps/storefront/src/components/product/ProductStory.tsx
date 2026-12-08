@@ -43,7 +43,7 @@ export function ProductStory({ product, details }: { product: Product; details: 
       <section className="container-x border-t border-line py-12 lg:py-16">
         <SectionLabel index="01">Care at a glance</SectionLabel>
         <RevealText
-          className="mt-6 max-w-4xl font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight"
+          className="mt-6 max-w-4xl font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight"
           lines={[
             <>
               Keep it <span className="text-leaf-700">thriving.</span>

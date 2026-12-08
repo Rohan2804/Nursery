@@ -43,7 +43,7 @@ export default async function GuidePage({ params }: Params) {
             <p className="eyebrow text-leaf-700">
               {g.category} · {g.readMinutes} min read
             </p>
-            <RevealText as="h1" className="mt-4 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight" lines={[g.title]} />
+            <RevealText as="h1" className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight" lines={[g.title]} />
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-ink/70">{g.description}</p>
             <p className="mt-6 text-xs text-ink/50">
               By {g.author} · <time dateTime={g.date}>{new Date(g.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time>
@@ -76,7 +76,7 @@ export default async function GuidePage({ params }: Params) {
           <div className="mx-auto w-full max-w-[680px]">
             {g.sections.map((s) => (
               <section key={s.heading} id={slugify(s.heading)} className="scroll-mt-32 [&+&]:mt-14">
-                <h2 className="font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">{s.heading}</h2>
+                <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">{s.heading}</h2>
                 {s.body.map((para) => (
                   <p key={para.slice(0, 24)} className="mt-5 text-[1.08rem] leading-[1.8] text-ink/80">
                     {para}
@@ -109,7 +109,7 @@ export default async function GuidePage({ params }: Params) {
       </article>
 
       <section className="container-x border-t border-line py-20">
-        <h2 className="text-[clamp(1.4rem,2.4vw,2rem)] font-semibold">Plants from this guide</h2>
+        <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold">Plants from this guide</h2>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 xl:grid-cols-4">
           {recs.map((p) => (
             <ProductCard key={p.id} product={p} />
@@ -118,7 +118,7 @@ export default async function GuidePage({ params }: Params) {
       </section>
 
       <section className="container-x border-t border-line py-20">
-        <h2 className="text-[clamp(1.4rem,2.4vw,2rem)] font-semibold">Keep reading</h2>
+        <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold">Keep reading</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {more.map((m) => (
             <Link key={m.slug} href={`/care-guides/${m.slug}`} className="group flex gap-5 rounded-[24px] border border-line p-4 transition-colors hover:border-line">
