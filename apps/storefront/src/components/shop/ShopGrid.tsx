@@ -165,11 +165,11 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
 
   const filters = (
     <div className="space-y-8">
-      <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-cream/10 p-4">
+      <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-line p-4">
         <span className="text-sm font-semibold">Pet safe only</span>
-        <span className={cn("relative h-6 w-11 rounded-full transition-colors", pet ? "bg-lime" : "bg-cream/15")}>
+        <span className={cn("relative h-6 w-11 rounded-full transition-colors", pet ? "bg-leaf-700" : "bg-leaf-100")}>
           <input type="checkbox" className="sr-only" checked={pet} onChange={() => update((p) => (pet ? p.delete("pet") : p.set("pet", "1")))} />
-          <span className={cn("absolute top-1 size-4 rounded-full bg-forest-950 transition-all", pet ? "left-6" : "left-1 bg-cream")} />
+          <span className={cn("absolute top-1 size-4 rounded-full bg-white shadow transition-all", pet ? "left-6" : "left-1")} />
         </span>
       </label>
       {groups.map((g) => (
@@ -186,10 +186,10 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
                   disabled={!count && !on}
                   className={cn(
                     "rounded-full border px-4 py-2 text-sm transition-colors disabled:opacity-30",
-                    on ? "border-lime bg-lime font-semibold text-forest-950" : "border-cream/15 text-cream/80 hover:border-cream/40",
+                    on ? "border-leaf-700 bg-leaf-700 font-semibold text-white" : "border-line text-ink/80 hover:border-line",
                   )}
                 >
-                  {o.label} <span className={on ? "text-forest-950/60" : "text-cream/40"}>{count}</span>
+                  {o.label} <span className={on ? "text-ink/60" : "text-ink/40"}>{count}</span>
                 </button>
               );
             })}
@@ -202,10 +202,10 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
   return (
     <div className="container-x pb-24">
       {/* Toolbar */}
-      <div className="sticky top-0 z-30 -mx-[clamp(1rem,4vw,4rem)] mb-10 border-b border-cream/10 bg-forest-950/85 px-[clamp(1rem,4vw,4rem)] py-4 backdrop-blur-xl">
+      <div className="mb-6 rounded-2xl border border-line bg-white p-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[200px] flex-1 lg:max-w-sm">
-            <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-cream/40" />
+            <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
             <label htmlFor="shop-search" className="sr-only">
               Search plants
             </label>
@@ -215,17 +215,17 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name or botanical name"
-              className="h-12 w-full rounded-full border border-cream/15 bg-cream/[0.04] pl-11 pr-4 text-sm placeholder:text-cream/40 focus:border-lime focus:outline-none"
+              className="h-12 w-full rounded-full border border-line bg-leaf-50 pl-11 pr-4 text-sm placeholder:text-ink/40 focus:border-leaf-700 focus:outline-none"
             />
           </div>
           <button
             onClick={() => setDrawer(true)}
-            className="flex h-12 items-center gap-2 rounded-full border border-cream/15 px-5 text-sm font-semibold lg:hidden"
+            className="flex h-12 items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold lg:hidden"
           >
-            <SlidersHorizontal className="size-4" /> Filters {chips.length > 0 && <span className="rounded-full bg-lime px-2 text-xs text-forest-950">{chips.length}</span>}
+            <SlidersHorizontal className="size-4" /> Filters {chips.length > 0 && <span className="rounded-full bg-leaf-700 px-2 text-xs text-white">{chips.length}</span>}
           </button>
-          <p className="ml-auto text-sm text-cream/60" aria-live="polite">
-            <b className="text-cream">{filtered.length}</b> {filtered.length === 1 ? "plant" : "plants"}
+          <p className="ml-auto text-sm text-ink/60" aria-live="polite">
+            <b className="text-ink">{filtered.length}</b> {filtered.length === 1 ? "plant" : "plants"}
           </p>
           <div className="relative">
             <label htmlFor="sort" className="sr-only">
@@ -235,7 +235,7 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
               id="sort"
               value={sort}
               onChange={(e) => update((p) => (e.target.value === "featured" ? p.delete("sort") : p.set("sort", e.target.value)))}
-              className="h-12 appearance-none rounded-full border border-cream/15 bg-forest-950 pl-5 pr-11 text-sm font-semibold focus:border-lime focus:outline-none"
+              className="h-12 appearance-none rounded-xl border border-line bg-white pl-4 pr-11 text-sm font-semibold focus:border-leaf-700 focus:outline-none"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -252,12 +252,12 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
               <button
                 key={c.key + c.value}
                 onClick={() => (c.key === "q" ? update((p) => p.delete("q")) : c.key === "pet" ? update((p) => p.delete("pet")) : toggle(c.key, c.value))}
-                className="flex items-center gap-1.5 rounded-full bg-cream/10 py-1.5 pl-3 pr-2 text-xs font-semibold hover:bg-cream/20"
+                className="flex items-center gap-1.5 rounded-full bg-leaf-50 py-1.5 pl-3 pr-2 text-xs font-semibold hover:bg-leaf-100"
               >
                 {c.label} <X className="size-3.5" />
               </button>
             ))}
-            <button onClick={clearAll} className="text-xs font-semibold text-lime underline-offset-4 hover:underline">
+            <button onClick={clearAll} className="text-xs font-semibold text-leaf-700 underline-offset-4 hover:underline">
               Clear all
             </button>
           </div>
@@ -266,15 +266,15 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
 
       <div className="grid gap-12 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block" aria-label="Filters">
-          <div className="sticky top-44">{filters}</div>
+          <div className="sticky top-36 rounded-2xl border border-line p-5">{filters}</div>
         </aside>
 
         <div>
           {filtered.length === 0 ? (
-            <div className="flex flex-col items-center rounded-[28px] border border-cream/10 px-6 py-24 text-center">
-              <p className="font-display text-4xl">No plants match — yet.</p>
-              <p className="mt-3 max-w-sm text-cream/60">Try removing a filter, or ask our plant doctors on WhatsApp for a recommendation.</p>
-              <button onClick={clearAll} className="mt-8 h-12 rounded-full bg-lime px-6 text-sm font-bold text-forest-950">
+            <div className="flex flex-col items-center rounded-[28px] border border-line px-6 py-24 text-center">
+              <p className="text-xl font-semibold">No plants match — yet.</p>
+              <p className="mt-3 max-w-sm text-ink/60">Try removing a filter, or ask our plant doctors on WhatsApp for a recommendation.</p>
+              <button onClick={clearAll} className="mt-8 h-12 rounded-full bg-leaf-700 px-6 text-sm font-bold text-white">
                 Clear filters
               </button>
             </div>
@@ -303,28 +303,28 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
       <AnimatePresence>
         {drawer && (
           <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-            <motion.div className="absolute inset-0 bg-forest-950/70 backdrop-blur-sm" onClick={() => setDrawer(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+            <motion.div className="absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={() => setDrawer(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
             <motion.div
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-[28px] bg-forest-900"
+              className="absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-[28px] bg-white"
             >
               <div className="flex items-center justify-between px-6 py-5">
-                <p className="font-display text-3xl">Filters</p>
-                <button onClick={() => setDrawer(false)} aria-label="Close filters" className="grid size-10 place-items-center rounded-full border border-cream/15">
+                <p className="text-lg font-semibold">Filters</p>
+                <button onClick={() => setDrawer(false)} aria-label="Close filters" className="grid size-10 place-items-center rounded-full border border-line">
                   <X className="size-4" />
                 </button>
               </div>
               <div className="flex-1 overflow-y-auto px-6 pb-6" data-lenis-prevent>
                 {filters}
               </div>
-              <div className="flex gap-3 border-t border-cream/10 p-4">
-                <button onClick={clearAll} className="h-14 flex-1 rounded-full border border-cream/20 font-semibold">
+              <div className="flex gap-3 border-t border-line p-4">
+                <button onClick={clearAll} className="h-14 flex-1 rounded-full border border-line font-semibold">
                   Clear
                 </button>
-                <button onClick={() => setDrawer(false)} className="h-14 flex-[2] rounded-full bg-lime font-bold text-forest-950">
+                <button onClick={() => setDrawer(false)} className="h-14 flex-[2] rounded-full bg-leaf-700 font-bold text-white">
                   Show {filtered.length} plants
                 </button>
               </div>
@@ -339,7 +339,7 @@ export function ShopGrid({ products, hideGroups = [] }: { products: Product[]; h
 function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset>
-      <legend className="eyebrow mb-4 text-sage">{title}</legend>
+      <legend className="eyebrow mb-4 text-muted">{title}</legend>
       {children}
     </fieldset>
   );

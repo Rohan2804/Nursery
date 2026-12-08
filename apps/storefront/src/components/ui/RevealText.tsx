@@ -27,9 +27,9 @@ export function RevealText({ lines, as: Tag = "h2", className, lineClassName, de
         <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
           <motion.span
             className={cn("block will-change-transform", lineClassName)}
-            initial={{ y: "110%", rotate: 2 }}
-            animate={show ? { y: "0%", rotate: 0 } : undefined}
-            transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1], delay: delay + i * stagger }}
+            initial={{ y: "110%" }}
+            animate={show ? { y: "0%" } : undefined}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: Math.min(delay + i * stagger, 0.3) }}
           >
             {line}
           </motion.span>
@@ -43,7 +43,7 @@ export function FadeUp({
   children,
   className,
   delay = 0,
-  y = 28,
+  y = 12,
 }: {
   children: ReactNode;
   className?: string;
@@ -56,19 +56,13 @@ export function FadeUp({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: Math.min(delay, 0.2) }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function SectionLabel({ index, children, className }: { index: string; children: ReactNode; className?: string }) {
-  return (
-    <p className={cn("eyebrow flex items-center gap-3 text-sage", className)}>
-      <span className="font-display text-sm italic normal-case tracking-normal text-brass">({index})</span>
-      <span className="h-px w-8 bg-current opacity-40" />
-      {children}
-    </p>
-  );
+export function SectionLabel({ index: _index, children, className }: { index: string; children: ReactNode; className?: string }) {
+  return <p className={cn("eyebrow text-leaf-700", className)}>{children}</p>;
 }

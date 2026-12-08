@@ -17,7 +17,7 @@ export default function WishlistPage() {
         crumbs={[{ name: "Wishlist", path: "/wishlist" }]}
         title={[
           <>
-            Your <em className="text-lime">wishlist.</em>
+            Your <span className="text-leaf-700">wishlist.</span>
           </>,
         ]}
       />

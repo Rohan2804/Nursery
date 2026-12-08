@@ -33,7 +33,7 @@ type CartState = {
 };
 
 const CartContext = createContext<CartState | null>(null);
-const STORAGE_KEY = "vanam-cart-v2";
+const STORAGE_KEY = "nakshatra-cart-v2";
 
 export function useCart() {
   const ctx = useContext(CartContext);

@@ -17,7 +17,7 @@ export default function AccountPage() {
         crumbs={[{ name: "My account", path: "/account" }]}
         title={[
           <>
-            My <em className="text-lime">Vanam.</em>
+            My <span className="text-leaf-700">Nakshatra.</span>
           </>,
         ]}
       />

@@ -22,9 +22,26 @@ export type SavedOrder = {
 
 export type Profile = { name: string; phone: string; email: string };
 
-const ORDERS = "vanam-orders";
-const PROFILE = "vanam-profile";
-const EVENT = "vanam-account-change";
+/** Garden-maintenance bookings and rental quote requests made on the site. */
+export type ServiceRequest = {
+  id: string;
+  kind: "maintenance" | "rental";
+  createdAt: string;
+  title: string;
+  date?: string;
+  slot?: string;
+  phone: string;
+  name: string;
+  address?: string;
+  total: number;
+  summary: string[];
+  status: "confirmed" | "quote-requested";
+};
+
+const ORDERS = "nakshatra-orders";
+const PROFILE = "nakshatra-profile";
+const SERVICES = "nakshatra-services";
+const EVENT = "nakshatra-account-change";
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -44,6 +61,8 @@ function write(key: string, value: unknown) {
     /* ignore */
   }
 }
+
+export const saveServiceRequest = (r: ServiceRequest) => write(SERVICES, [r, ...read<ServiceRequest[]>(SERVICES, [])]);
 
 export const saveOrder = (order: SavedOrder) => write(ORDERS, [order, ...read<SavedOrder[]>(ORDERS, [])]);
 export const findOrder = (id: string, phone: string) =>
@@ -70,6 +89,11 @@ function useStored<T>(key: string, fallback: T) {
 export function useOrders() {
   const [orders, ready] = useStored<SavedOrder[]>(ORDERS, []);
   return { orders, ready };
+}
+
+export function useServiceRequests() {
+  const [requests, ready] = useStored<ServiceRequest[]>(SERVICES, []);
+  return { requests, ready };
 }
 
 export function useProfile() {

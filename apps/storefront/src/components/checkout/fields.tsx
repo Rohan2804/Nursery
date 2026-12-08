@@ -13,23 +13,23 @@ export function Field({ label, error, prefix, className, id, ...rest }: FieldPro
     <div className={className}>
       <div
         className={cn(
-          "relative flex h-16 items-end rounded-2xl border bg-white/60 px-4 pb-2.5 transition-colors focus-within:border-forest-950 focus-within:bg-white",
-          error ? "border-[#c2410c]" : "border-forest-950/15",
+          "relative flex h-16 items-end rounded-2xl border bg-white/60 px-4 pb-2.5 transition-colors focus-within:border-leaf-600 focus-within:bg-white",
+          error ? "border-sale" : "border-ink/15",
         )}
       >
-        {prefix && <span className="mr-2 pb-px text-[0.95rem] text-forest-950/60">{prefix}</span>}
+        {prefix && <span className="mr-2 pb-px text-[0.95rem] text-ink/60">{prefix}</span>}
         <input
           id={fieldId}
           placeholder=" "
           aria-invalid={!!error}
           aria-describedby={error ? `${fieldId}-error` : undefined}
-          className="peer w-full bg-transparent text-[0.95rem] text-forest-950 focus:outline-none"
+          className="peer w-full bg-transparent text-[0.95rem] text-ink focus:outline-none"
           {...rest}
         />
         <label
           htmlFor={fieldId}
           className={cn(
-            "pointer-events-none absolute left-4 top-2.5 text-xs text-forest-950/55 transition-all duration-300",
+            "pointer-events-none absolute left-4 top-2.5 text-xs text-ink/55 transition-all duration-300",
             "peer-placeholder-shown:top-5 peer-placeholder-shown:text-[0.95rem] peer-focus:top-2.5 peer-focus:text-xs",
             prefix && "peer-placeholder-shown:left-[3.1rem]",
           )}
@@ -38,7 +38,7 @@ export function Field({ label, error, prefix, className, id, ...rest }: FieldPro
         </label>
       </div>
       {error && (
-        <p id={`${fieldId}-error`} className="mt-1.5 pl-1 text-xs text-[#c2410c]">
+        <p id={`${fieldId}-error`} className="mt-1.5 pl-1 text-xs text-sale">
           {error}
         </p>
       )}
@@ -54,17 +54,17 @@ export function Select({ label, error, options, className, id, ...rest }: Select
     <div className={className}>
       <div
         className={cn(
-          "relative h-16 rounded-2xl border bg-white/60 transition-colors focus-within:border-forest-950 focus-within:bg-white",
-          error ? "border-[#c2410c]" : "border-forest-950/15",
+          "relative h-16 rounded-2xl border bg-white/60 transition-colors focus-within:border-leaf-600 focus-within:bg-white",
+          error ? "border-sale" : "border-ink/15",
         )}
       >
-        <label htmlFor={fieldId} className="pointer-events-none absolute left-4 top-2.5 text-xs text-forest-950/55">
+        <label htmlFor={fieldId} className="pointer-events-none absolute left-4 top-2.5 text-xs text-ink/55">
           {label}
         </label>
         <select
           id={fieldId}
           aria-invalid={!!error}
-          className="h-full w-full appearance-none bg-transparent px-4 pt-5 text-[0.95rem] text-forest-950 focus:outline-none"
+          className="h-full w-full appearance-none bg-transparent px-4 pt-5 text-[0.95rem] text-ink focus:outline-none"
           {...rest}
         >
           <option value="">Select</option>
@@ -72,9 +72,9 @@ export function Select({ label, error, options, className, id, ...rest }: Select
             <option key={o}>{o}</option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-forest-950/50" />
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/50" />
       </div>
-      {error && <p className="mt-1.5 pl-1 text-xs text-[#c2410c]">{error}</p>}
+      {error && <p className="mt-1.5 pl-1 text-xs text-sale">{error}</p>}
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function TrackOrder() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <form onSubmit={submit} className="grid gap-3 rounded-[28px] border border-cream/10 p-4 sm:grid-cols-[1fr_1fr_auto]">
+      <form onSubmit={submit} className="grid gap-3 rounded-[28px] border border-line p-4 sm:grid-cols-[1fr_1fr_auto]">
         <label className="sr-only" htmlFor="order-id">
           Order number
         </label>
@@ -30,7 +30,7 @@ export function TrackOrder() {
           value={id}
           onChange={(e) => setId(e.target.value.toUpperCase())}
           placeholder="Order number (VN-XXXXX)"
-          className="h-14 rounded-2xl bg-cream/[0.05] px-5 text-sm uppercase placeholder:normal-case placeholder:text-cream/40 focus:outline focus:outline-lime"
+          className="h-14 rounded-2xl bg-leaf-50 px-5 text-sm uppercase placeholder:normal-case placeholder:text-ink/40 focus:outline focus:outline-leaf-600"
         />
         <label className="sr-only" htmlFor="order-phone">
           Mobile number used at checkout
@@ -43,18 +43,18 @@ export function TrackOrder() {
           value={phone}
           onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
           placeholder="Mobile number"
-          className="h-14 rounded-2xl bg-cream/[0.05] px-5 text-sm placeholder:text-cream/40 focus:outline focus:outline-lime"
+          className="h-14 rounded-2xl bg-leaf-50 px-5 text-sm placeholder:text-ink/40 focus:outline focus:outline-leaf-600"
         />
-        <button className="h-14 rounded-2xl bg-lime px-8 text-sm font-bold text-forest-950 transition-colors hover:bg-cream">Track</button>
+        <button className="h-14 rounded-2xl bg-leaf-700 px-8 text-sm font-bold text-white transition-colors hover:bg-leaf-700">Track</button>
       </form>
 
       <AnimatePresence mode="wait">
         {result === "missing" && (
-          <motion.div key="missing" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-8 rounded-[28px] border border-cream/10 p-8 text-center">
-            <p className="font-display text-3xl">We couldn&rsquo;t find that order</p>
-            <p className="mt-2 text-cream/60">
+          <motion.div key="missing" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-8 rounded-[28px] border border-line p-8 text-center">
+            <p className="text-lg font-semibold">We couldn&rsquo;t find that order</p>
+            <p className="mt-2 text-ink/60">
               Check the number in your confirmation email, or message us on{" "}
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-lime underline underline-offset-4">
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-leaf-700 underline underline-offset-4">
                 WhatsApp
               </a>
               .

@@ -8,7 +8,7 @@ import { img, IMAGES } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Plant Care Guides — Advice from Our Growers",
-  description: "Practical, India-specific plant care guides from the Vanam nursery team: watering, low-light plants, monsoon care, repotting and pet-safe plants.",
+  description: "Practical, India-specific plant care guides from the Nakshatra nursery team: watering, low-light plants, monsoon care, repotting and pet-safe plants.",
   path: "/care-guides",
   image: ogImage(IMAGES.soilTrowel),
 });
@@ -22,12 +22,12 @@ export default function GuidesPage() {
   return (
     <main>
       <PageHeader
-        eyebrow="The Vanam journal"
+        eyebrow="The Nakshatra journal"
         crumbs={[{ name: "Care guides", path: "/care-guides" }]}
         title={[
           "Grown-up",
           <>
-            <em className="text-lime">advice.</em>
+            <span className="text-leaf-700">advice.</span>
           </>,
         ]}
         intro="Three decades of what we've learned in the nursery — written for Indian homes, Indian weather and real life."
@@ -35,15 +35,15 @@ export default function GuidesPage() {
 
       <div className="container-x pb-28">
         <FadeUp>
-          <Link href={`/care-guides/${lead.slug}`} data-cursor="Read" className="group grid overflow-hidden rounded-[32px] border border-cream/10 bg-forest-900 lg:grid-cols-[1.3fr_1fr]">
+          <Link href={`/care-guides/${lead.slug}`} className="group grid overflow-hidden rounded-[32px] border border-line bg-white lg:grid-cols-[1.3fr_1fr]">
             <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[480px]">
               <Image src={img(lead.image)} alt="" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
             </div>
             <div className="flex flex-col justify-end p-8 md:p-12">
-              <p className="eyebrow text-brass">Latest · {lead.category}</p>
-              <h2 className="mt-5 font-display text-[clamp(2.4rem,4vw,4rem)] leading-[0.95] transition-colors group-hover:text-lime">{lead.title}</h2>
-              <p className="mt-5 text-cream/70">{lead.description}</p>
-              <p className="mt-8 text-xs text-cream/50">
+              <p className="eyebrow text-leaf-700">Latest · {lead.category}</p>
+              <h2 className="mt-5 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight transition-colors group-hover:text-leaf-700">{lead.title}</h2>
+              <p className="mt-5 text-ink/70">{lead.description}</p>
+              <p className="mt-8 text-xs text-ink/50">
                 {fmt(lead.date)} · {lead.readMinutes} min read
               </p>
             </div>
@@ -54,12 +54,12 @@ export default function GuidesPage() {
           {rest.map((g, i) => (
             <FadeUp key={g.slug} delay={i * 0.06}>
               <Link href={`/care-guides/${g.slug}`} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-forest-800">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-leaf-50">
                   <Image src={img(g.image)} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 rounded-full bg-bone/90 px-3 py-1.5 text-[0.68rem] font-bold uppercase tracking-wider text-forest-950">{g.category}</span>
+                  <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1.5 text-[0.68rem] font-bold uppercase tracking-wider text-ink">{g.category}</span>
                 </div>
-                <h2 className="mt-5 font-display text-2xl leading-tight transition-colors group-hover:text-lime">{g.title}</h2>
-                <p className="mt-2 text-xs text-cream/50">{g.readMinutes} min read</p>
+                <h2 className="mt-5 font-display text-2xl leading-tight transition-colors group-hover:text-leaf-700">{g.title}</h2>
+                <p className="mt-2 text-xs text-ink/50">{g.readMinutes} min read</p>
               </Link>
             </FadeUp>
           ))}

@@ -10,13 +10,13 @@ const promises = [
 
 export function CarePromise() {
   return (
-    <section className="container-x pb-[clamp(5rem,10vw,9rem)]">
-      <div className="grid gap-px overflow-hidden rounded-[28px] border border-cream/10 bg-cream/10 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="container-x pb-12 lg:pb-16">
+      <div className="grid gap-px overflow-hidden rounded-[28px] border border-line bg-leaf-50 sm:grid-cols-2 lg:grid-cols-4">
         {promises.map(({ icon: Icon, title, body }, i) => (
-          <FadeUp key={title} delay={i * 0.08} className="group bg-forest-950 p-8 transition-colors duration-700 hover:bg-forest-900 md:p-10">
-            <Icon className="size-8 text-lime transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110" strokeWidth={1.3} />
+          <FadeUp key={title} delay={i * 0.08} className="group bg-white p-8 transition-colors duration-300 hover:bg-leaf-50 md:p-10">
+            <Icon className="size-8 text-leaf-700 transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110" strokeWidth={1.3} />
             <h3 className="mt-10 font-display text-[1.75rem] leading-[1.05]">{title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-cream/60">{body}</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink/60">{body}</p>
           </FadeUp>
         ))}
       </div>

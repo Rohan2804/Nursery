@@ -10,7 +10,7 @@ import { img, IMAGES } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Landscaping & Garden Design Services",
-  description: "Garden and landscape design, terrace and vertical gardens, corporate greening and plant maintenance — designed, grown and planted by the Vanam nursery.",
+  description: "Garden and landscape design, terrace and vertical gardens, corporate greening and plant maintenance — designed, grown and planted by the Nakshatra nursery.",
   path: "/landscaping",
   image: ogImage(IMAGES.gardenPath),
 });
@@ -38,12 +38,12 @@ export default function LandscapingPage() {
         title={[
           "Landscapes,",
           <>
-            <em className="text-lime">grown</em> by us.
+            <span className="text-leaf-700">grown</span> by us.
           </>,
         ]}
         intro="Most landscapers buy plants in. We grow ours — which means healthier gardens, better-matched species and one team accountable from design to the last leaf."
         image={IMAGES.gardenPath}
-        imageAlt="A landscaped garden path designed by Vanam"
+        imageAlt="A landscaped garden path designed by Nakshatra"
       >
         <div className="mt-8">
           <Button href="#consult">Request a consultation</Button>
@@ -54,33 +54,33 @@ export default function LandscapingPage() {
         <SectionLabel index="01">Services</SectionLabel>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (
-            <FadeUp key={s.title} delay={i * 0.06} className="group overflow-hidden rounded-[28px] border border-cream/10 bg-forest-900">
+            <FadeUp key={s.title} delay={i * 0.06} className="group overflow-hidden rounded-[28px] border border-line bg-white">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image src={img(s.image)} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
               </div>
               <div className="p-8">
-                <h2 className="font-display text-4xl">{s.title}</h2>
-                <p className="mt-3 text-cream/65">{s.body}</p>
+                <h2 className="text-xl font-semibold">{s.title}</h2>
+                <p className="mt-3 text-ink/65">{s.body}</p>
               </div>
             </FadeUp>
           ))}
         </div>
       </section>
 
-      <section className="bg-bone py-24 text-forest-950">
+      <section className="bg-paper py-24 text-ink">
         <div className="container-x">
-          <SectionLabel index="02" className="!text-moss">
+          <SectionLabel index="02" className="!text-leaf-700">
             How it works
           </SectionLabel>
-          <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,5rem)] leading-[0.92] tracking-[-0.03em]">
-            From bare ground to <em className="text-moss">thriving.</em>
+          <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+            From bare ground to <span className="text-leaf-700">thriving.</span>
           </h2>
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-forest-950/10 bg-forest-950/10 md:grid-cols-4">
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-ink/10 bg-ink/10 md:grid-cols-4">
             {process.map((p, i) => (
-              <li key={p.title} className="bg-bone p-8">
-                <span className="font-display text-6xl text-moss">0{i + 1}</span>
-                <h3 className="mt-8 font-display text-3xl">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-forest-950/65">{p.body}</p>
+              <li key={p.title} className="bg-paper p-8">
+                <span className="text-3xl font-bold text-leaf-700">0{i + 1}</span>
+                <h3 className="mt-8 text-lg font-semibold">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">{p.body}</p>
               </li>
             ))}
           </ol>
@@ -91,10 +91,10 @@ export default function LandscapingPage() {
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-32">
             <SectionLabel index="03">Start a project</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,5rem)] leading-[0.92] tracking-[-0.03em]">
-              Tell us about your <em className="text-lime">space.</em>
+            <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+              Tell us about your <span className="text-leaf-700">space.</span>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/70">
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">
               Our design team replies within one working day to arrange a site visit. Consultations within city limits are complimentary.
             </p>
           </div>

@@ -79,10 +79,10 @@ export default async function PlantPage({ params }: Params) {
       <ProductView product={product} details={info} shots={shotsFor(product)} />
       <ProductStory product={product} details={info} />
       <Reviews product={product} />
-      <section className="container-x border-t border-cream/10 py-[clamp(5rem,9vw,8rem)]">
+      <section className="container-x border-t border-line py-12 lg:py-16">
         <SectionLabel index="03">Pairs well with</SectionLabel>
-        <h2 className="mt-6 font-display text-[clamp(2.6rem,5.5vw,5.4rem)] leading-[0.92] tracking-[-0.03em]">
-          Grow your <em className="text-lime">corner.</em>
+        <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+          Grow your <span className="text-leaf-700">corner.</span>
         </h2>
         <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 xl:grid-cols-4">
           {related(products, product).map((p) => (

@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CollectionPills } from "@/components/shop/CollectionPills";
 import { ShopGrid } from "@/components/shop/ShopGrid";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { RevealText } from "@/components/ui/RevealText";
 import { productsInCollection } from "@vanam/catalog";
 import { getCatalog } from "@/lib/catalog-source";
 import { itemListLd, pageMetadata, shareImage } from "@/lib/seo";
@@ -40,28 +39,26 @@ export default async function CollectionPage({ params }: Params) {
   const items = productsInCollection(products, c);
   const countIn = (x: typeof c) => productsInCollection(products, x).length;
   const siblings = collections.filter((x) => x.group === c.group && x.slug !== c.slug);
-  const [first, ...rest] = c.title.split(" ");
 
   return (
     <main>
-      <header className="relative flex min-h-[78svh] items-end overflow-hidden pb-16 pt-40">
-        <Image src={img(c.image)} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/55 to-forest-950/40" />
-        <div className="container-x relative">
-          <Breadcrumbs items={[{ name: "Collections", path: "/collections" }, { name: c.title, path: `/collections/${c.slug}` }]} />
-          <p className="eyebrow mt-10 text-lime">
-            {c.group === "Room" ? "Shop by room" : c.group === "Light" ? "Shop by light" : "Collection"} · {items.length} plants
-          </p>
-          <RevealText
-            as="h1"
-            className="mt-5 max-w-5xl font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.88] tracking-[-0.035em]"
-            lines={[<em key="f" className="text-lime">{first}</em>, rest.join(" ")]}
-          />
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/80">{c.intro}</p>
+      <header className="bg-leaf-50">
+        <div className="container-x grid items-center gap-6 py-6 md:grid-cols-[1fr_320px] lg:py-8">
+          <div>
+            <Breadcrumbs light items={[{ name: "Collections", path: "/collections" }, { name: c.title, path: `/collections/${c.slug}` }]} />
+            <h1 className="mt-4 text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight">{c.title}</h1>
+            <p className="mt-3 max-w-2xl text-muted">{c.intro}</p>
+            <p className="mt-4 text-sm font-semibold text-leaf-700">
+              {items.length} plants · {c.group === "Room" ? "Shop by room" : c.group === "Light" ? "Shop by light" : "Collection"}
+            </p>
+          </div>
+          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl md:block">
+            <Image src={img(c.image)} alt="" fill priority sizes="320px" className="object-cover" />
+          </div>
         </div>
       </header>
 
-      <div className="container-x pt-10">
+      <div className="container-x pt-6">
         <CollectionPills active={c.slug} />
       </div>
       <Suspense>
@@ -69,16 +66,16 @@ export default async function CollectionPage({ params }: Params) {
       </Suspense>
 
       {siblings.length > 0 && (
-        <section className="container-x border-t border-cream/10 py-20">
-          <h2 className="font-display text-4xl md:text-5xl">You might also like</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="container-x border-t border-line pt-12">
+          <h2 className="section-title">You might also like</h2>
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {siblings.slice(0, 4).map((s) => (
-              <Link key={s.slug} href={`/collections/${s.slug}`} className="group relative aspect-[4/5] overflow-hidden rounded-[24px]">
-                <Image src={img(s.image)} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <p className="font-display text-3xl leading-none">{s.title}</p>
-                  <p className="eyebrow mt-3 text-lime">{countIn(s)} plants →</p>
+              <Link key={s.slug} href={`/collections/${s.slug}`} className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <Image src={img(s.image)} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                  <p className="font-display text-base font-semibold">{s.title}</p>
+                  <p className="text-xs text-white/85">{countIn(s)} plants →</p>
                 </div>
               </Link>
             ))}

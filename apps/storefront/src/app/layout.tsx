@@ -3,9 +3,7 @@ import { CartDrawer } from "@/components/layout/CartDrawer";
 import { CartProvider } from "@/components/providers/CartProvider";
 import { CatalogProvider } from "@/components/providers/CatalogProvider";
 import { getCatalog } from "@/lib/catalog-source";
-import { IntroProvider } from "@/components/providers/IntroProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { Cursor } from "@/components/ui/Cursor";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -36,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08110c",
+  themeColor: "#1e6b3a",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -50,20 +48,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Manrope:wght@400..800&display=swap"
         />
       </head>
       <body>
         <CatalogProvider catalog={catalog}>
-        <IntroProvider>
           <SmoothScroll>
             <CartProvider>
               {children}
               <CartDrawer />
-              <Cursor />
             </CartProvider>
           </SmoothScroll>
-        </IntroProvider>
         </CatalogProvider>
         <JsonLd data={[organizationLd(), websiteLd()]} />
       </body>

@@ -28,13 +28,13 @@ export default function ContactPage() {
         title={[
           "Let’s talk",
           <>
-            <em className="text-lime">plants.</em>
+            <span className="text-leaf-700">plants.</span>
           </>,
         ]}
         intro={
           <>
             Questions about an order, a struggling plant or a garden project — we&rsquo;re here. Many answers are already in our{" "}
-            <Link href="/faq" className="text-lime underline underline-offset-4">
+            <Link href="/faq" className="text-leaf-700 underline underline-offset-4">
               FAQs
             </Link>
             .
@@ -48,12 +48,12 @@ export default function ContactPage() {
             <a
               href={href}
               {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-              className="group flex h-full flex-col rounded-[28px] border border-cream/10 p-7 transition-colors hover:border-lime/40 hover:bg-forest-900"
+              className="group flex h-full flex-col rounded-[28px] border border-line p-7 transition-colors hover:border-leaf-700 hover:bg-white"
             >
-              <Icon className="size-6 text-lime" />
-              <h2 className="mt-10 font-display text-3xl">{title}</h2>
-              <p className="mt-2 flex-1 text-sm text-cream/60">{body}</p>
-              <p className="mt-6 text-sm font-semibold transition-colors group-hover:text-lime">{value} →</p>
+              <Icon className="size-6 text-leaf-700" />
+              <h2 className="mt-10 text-lg font-semibold">{title}</h2>
+              <p className="mt-2 flex-1 text-sm text-ink/60">{body}</p>
+              <p className="mt-6 text-sm font-semibold transition-colors group-hover:text-leaf-700">{value} →</p>
             </a>
           </FadeUp>
         ))}
@@ -61,12 +61,12 @@ export default function ContactPage() {
 
       <section className="container-x grid gap-14 pb-28 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="font-display text-[clamp(2.4rem,4.5vw,4.4rem)] leading-[0.95]">
-            Send us a <em className="text-lime">note.</em>
+          <h2 className="font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+            Send us a <span className="text-leaf-700">note.</span>
           </h2>
-          <p className="mt-6 max-w-md text-cream/70">
+          <p className="mt-6 max-w-md text-ink/70">
             For an existing order, include your order number (it starts with VN-) so we can help faster. You can also{" "}
-            <Link href="/track-order" className="text-lime underline underline-offset-4">
+            <Link href="/track-order" className="text-leaf-700 underline underline-offset-4">
               track your order
             </Link>{" "}
             yourself.

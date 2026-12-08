@@ -1,260 +1,326 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { ArrowUpRight, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Heart, Menu, ShoppingCart, Sparkles, Truck, User, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/providers/CartProvider";
-import { useLenis } from "@/components/providers/SmoothScroll";
 import { useCatalog } from "@/components/providers/CatalogProvider";
-import { nav, site } from "@/lib/site";
-import { cn, formatINR, img, scrollToHash } from "@/lib/utils";
-import { SearchOverlay } from "./SearchOverlay";
+import { nav, preferences, site } from "@/lib/site";
+import { cn, formatINR, img } from "@/lib/utils";
+import { HeaderSearch } from "./HeaderSearch";
 
-// Pages with a light background need a solid header from the top.
-const LIGHT_PAGES = ["/shipping-returns", "/privacy-policy", "/terms"];
+const OFFERS = [
+  `Free delivery on orders above ${formatINR(site.freeDeliveryAbove)}`,
+  "30-day plant happiness guarantee",
+  "New: rent plants for your office, events or home",
+];
+
+export function Logo({ light }: { light?: boolean }) {
+  return (
+    <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
+      <svg viewBox="0 0 40 40" className="size-9" aria-hidden>
+        <circle cx="20" cy="20" r="20" fill={light ? "#ffffff" : "#1e6b3a"} />
+        <path d="M20 31V18" stroke={light ? "#1e6b3a" : "#fff"} strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M20 23c-5 0-8-3.5-8.5-8.5 5 0 8 3 8.5 8.5Z" fill={light ? "#1e6b3a" : "#fff"} />
+        <path d="M20 20c1-5.5 4.5-8.5 9-8.5-.5 5-4 8.6-9 8.5Z" fill={light ? "#3fa35f" : "#cfe8c9"} />
+        <path d="m29 7 .9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3L29 7Z" fill="#f4a51c" />
+      </svg>
+      <span className="leading-none">
+        <span className={cn("block font-display text-[1.45rem] font-bold tracking-tight", light ? "text-white" : "text-leaf-800")}>{site.name}</span>
+        <span className={cn("block text-[0.6rem] font-bold uppercase tracking-[0.2em]", light ? "text-white/70" : "text-muted")}>{site.tagline}</span>
+      </span>
+    </Link>
+  );
+}
 
 export function Header() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const { count, open, subtotal, wishlist } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const { count, open, wishlist } = useCart();
-  const lenis = useLenis();
-  const { products, collections } = useCatalog();
-  const featuredPlant = products.find((p) => p.featured) ?? products[0];
+  const [mega, setMega] = useState<null | "plants" | "preferences">(null);
+  const [offer, setOffer] = useState(0);
   const pathname = usePathname();
-  const solid = scrolled || LIGHT_PAGES.includes(pathname) || megaOpen;
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 240 && !menuOpen);
-    setScrolled(y > 24);
-    if (y > prev) setMegaOpen(false);
-  });
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
-    if (menuOpen) lenis?.stop();
-    else if (!searchOpen) lenis?.start();
-  }, [menuOpen, searchOpen, lenis]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-    setMegaOpen(false);
-  }, [pathname]);
-
-  // "/" opens search from anywhere (unless typing in a field).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const t = setInterval(() => setOffer((o) => (o + 1) % OFFERS.length), 4000);
+    return () => clearInterval(t);
   }, []);
 
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
-
-  // On the homepage, section links glide; elsewhere they navigate.
-  const go = (href: string) => (e: React.MouseEvent) => {
+  useEffect(() => {
     setMenuOpen(false);
-    if (pathname !== "/" || !href.startsWith("/#")) return;
-    e.preventDefault();
-    scrollToHash(href, lenis);
+    setMega(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+  }, [menuOpen]);
+
+  const openMega = (m: "plants" | "preferences" | null) => {
+    clearTimeout(closeTimer.current);
+    setMega(m);
+  };
+  const closeMega = () => {
+    closeTimer.current = setTimeout(() => setMega(null), 120);
   };
 
   return (
     <>
-      <motion.header
-        className="fixed inset-x-0 top-0 z-50"
-        animate={{ y: hidden ? "-110%" : "0%" }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        onMouseLeave={() => setMegaOpen(false)}
-      >
-        <div className={cn("overflow-hidden bg-lime text-center text-forest-950 transition-[height] duration-500", scrolled ? "h-0" : "h-8")}>
-          <p className="eyebrow flex h-8 items-center justify-center gap-3 whitespace-nowrap !text-[0.6rem] sm:!text-[0.65rem]">
-            <span>Free nursery-to-door delivery above {formatINR(site.freeDeliveryAbove)}</span>
-            <span className="hidden opacity-40 md:inline">✦</span>
-            <span className="hidden md:inline">30-day plant happiness guarantee</span>
-          </p>
-        </div>
-
-        <div className={cn("transition-colors duration-500", solid ? "border-b border-cream/[0.06] bg-forest-950/85 backdrop-blur-xl" : "bg-transparent")}>
-          <div className="container-x flex h-20 items-center justify-between">
-            <Link href="/" onClick={go("/#top")} className="group flex items-baseline gap-2" aria-label={`${site.name} home`}>
-              <span className="font-display text-[2rem] leading-none tracking-tight text-cream">
-                {site.name}
-                <span className="text-brass">.</span>
-              </span>
-              <span className="eyebrow hidden !text-[0.6rem] text-sage xl:inline">{site.tagline}</span>
-            </Link>
-
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-              {nav.map((item) => {
-                const isShop = item.href === "/plants";
-                const active = !item.href.startsWith("/#") && pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={go(item.href)}
-                    onMouseEnter={() => setMegaOpen(isShop)}
-                    onFocus={() => setMegaOpen(isShop)}
-                    aria-expanded={isShop ? megaOpen : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "group relative overflow-hidden rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-cream",
-                      active ? "text-lime" : "text-cream/80",
-                    )}
-                  >
-                    <span className="relative block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[130%]">{item.label}</span>
-                    <span className="absolute inset-x-4 top-2 block translate-y-[130%] font-display text-[1.05rem] italic leading-tight text-lime transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
-                      {item.label}
-                    </span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center gap-1">
-              <IconButton label="Search (press /)" onClick={() => setSearchOpen(true)}>
-                <Search className="size-[18px]" />
-              </IconButton>
-              <IconLink href="/wishlist" label={`Wishlist, ${wishlist.length} saved`} className="hidden sm:grid">
-                <Heart className="size-[18px]" />
-                {wishlist.length > 0 && <span className="absolute right-2 top-2 size-2 rounded-full bg-lime" />}
-              </IconLink>
-              <IconLink href="/account" label="Account" className="hidden sm:grid">
-                <User className="size-[18px]" />
-              </IconLink>
-              <button
-                onClick={open}
-                className="relative ml-1 flex h-11 items-center gap-2 rounded-full bg-cream/[0.08] pl-4 pr-1.5 text-sm font-semibold text-cream transition-colors hover:bg-cream/15"
-                aria-label={`Open bag, ${count} items`}
+      {/* Offers strip */}
+      <div className="bg-leaf-800 text-white">
+        <div className="container-x flex h-9 items-center justify-between gap-4 text-xs">
+          <div className="relative h-5 flex-1 overflow-hidden text-center md:text-left">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={offer}
+                initial={{ y: 14, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -14, opacity: 0 }}
+                transition={{ duration: 0.35 }}
+                className="flex items-center justify-center gap-2 font-semibold md:justify-start"
               >
-                <ShoppingBag className="size-[18px]" />
-                <span className="hidden sm:inline">Bag</span>
-                <span className="grid size-8 place-items-center overflow-hidden rounded-full bg-lime text-xs font-bold text-forest-950">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span key={count} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.35 }}>
-                      {count}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-              </button>
-              <IconButton label={menuOpen ? "Close menu" : "Open menu"} className="lg:hidden" onClick={() => setMenuOpen((v) => !v)}>
-                {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-              </IconButton>
-            </div>
+                <Truck className="size-3.5 shrink-0" /> {OFFERS[offer]}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+          <nav className="hidden items-center gap-5 font-semibold text-white/85 md:flex" aria-label="Utility">
+            <Link href="/track-order" className="hover:text-white">
+              Track order
+            </Link>
+            <Link href="/visit" className="hover:text-white">
+              Visit nursery
+            </Link>
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">
+              {site.phone}
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur" onMouseLeave={closeMega}>
+        <div className="container-x flex h-[72px] items-center gap-4 lg:gap-8">
+          <button onClick={() => setMenuOpen(true)} aria-label="Open menu" className="-ml-2 grid size-10 place-items-center rounded-lg text-ink lg:hidden">
+            <Menu className="size-6" />
+          </button>
+          <Logo />
+          <div className="hidden flex-1 md:block">
+            <HeaderSearch />
+          </div>
+          <div className="ml-auto flex items-center gap-1 sm:gap-2 md:ml-0">
+            <HeaderIcon href="/account" label="Account" icon={<User className="size-[22px]" />} className="hidden sm:flex" />
+            <HeaderIcon href="/wishlist" label="Wishlist" icon={<Heart className="size-[22px]" />} count={wishlist.length} className="hidden sm:flex" />
+            <button onClick={open} aria-label={`Cart, ${count} items`} className="relative flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-leaf-50">
+              <span className="relative">
+                <ShoppingCart className="size-[22px] text-ink" />
+                {count > 0 && (
+                  <span className="absolute -right-2 -top-2 grid min-w-5 place-items-center rounded-full bg-sale px-1 text-[0.65rem] font-bold leading-5 text-white">{count}</span>
+                )}
+              </span>
+              <span className="hidden text-left leading-tight lg:block">
+                <span className="block text-[0.7rem] text-muted">Cart</span>
+                <span className="block text-sm font-bold text-ink">{formatINR(subtotal)}</span>
+              </span>
+            </button>
           </div>
         </div>
 
-        {/* Shop mega menu */}
+        <div className="container-x pb-3 md:hidden">
+          <HeaderSearch />
+        </div>
+
+        {/* Category bar */}
+        <nav className="hidden border-t border-line lg:block" aria-label="Primary">
+          <ul className="container-x flex h-12 items-center gap-1">
+            {nav.map((item) => {
+              const menu = "menu" in item ? item.menu : null;
+              const active = !item.href.startsWith("/#") && pathname.startsWith(item.href);
+              return (
+                <li key={item.label} onMouseEnter={() => openMega(menu)}>
+                  <Link
+                    href={item.href}
+                    aria-expanded={menu ? mega === menu : undefined}
+                    onFocus={() => openMega(menu)}
+                    className={cn(
+                      "relative flex h-12 items-center gap-1 px-3 text-sm font-semibold transition-colors hover:text-leaf-700",
+                      active || (menu && mega === menu) ? "text-leaf-700" : "text-ink",
+                    )}
+                  >
+                    {item.label}
+                    {menu && <ChevronDown className={cn("size-4 transition-transform", mega === menu && "rotate-180")} />}
+                    {"badge" in item && <span className="rounded bg-sun px-1.5 py-0.5 text-[0.6rem] font-bold uppercase text-ink">{item.badge}</span>}
+                    {active && <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-leaf-700" />}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="ml-auto" onMouseEnter={() => openMega(null)}>
+              <Link href="/#finder" className="flex items-center gap-1.5 rounded-full bg-leaf-50 px-3.5 py-1.5 text-sm font-bold text-leaf-700 hover:bg-leaf-100">
+                <Sparkles className="size-4" /> Plant finder quiz
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
         <AnimatePresence>
-          {megaOpen && (
+          {mega && (
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden border-b border-cream/[0.06] bg-forest-950/95 backdrop-blur-xl lg:block"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              onMouseEnter={() => openMega(mega)}
+              className="absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-lift lg:block"
             >
-              <div className="container-x grid grid-cols-[1fr_1fr_1fr_1.1fr] gap-10 py-10">
-                {(["Type", "Room", "Light"] as const).map((group) => (
-                  <div key={group}>
-                    <p className="eyebrow text-sage">{group === "Type" ? "Type & need" : `Shop by ${group.toLowerCase()}`}</p>
-                    <ul className="mt-5 space-y-2">
-                      {collections
-                        .filter((c) => c.group === group || (group === "Type" && c.group === "Need"))
-                        .map((c) => (
-                          <li key={c.slug}>
-                            <Link href={`/collections/${c.slug}`} className="font-display text-2xl text-cream/85 transition-colors hover:text-lime">
-                              {c.title.replace(" for Beginners", "")}
-                            </Link>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                ))}
-                {featuredPlant && (
-                <Link href={`/plants/${featuredPlant.id}`} className="group relative overflow-hidden rounded-[24px]">
-                  <Image src={img(featuredPlant.image)} alt={featuredPlant.name} fill sizes="25vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
-                    <div>
-                      <p className="eyebrow text-brass">Bestseller</p>
-                      <p className="mt-1 font-display text-3xl">{featuredPlant.name}</p>
-                      <p className="text-sm text-cream/70">from {formatINR(featuredPlant.price)}</p>
-                    </div>
-                    <span className="grid size-11 place-items-center rounded-full bg-lime text-forest-950 transition-transform duration-500 group-hover:rotate-45">
-                      <ArrowUpRight className="size-5" />
-                    </span>
-                  </div>
-                </Link>
-                )}
-              </div>
+              {mega === "plants" ? <PlantsMenu /> : <PreferencesMenu />}
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.header>
+      </header>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="fixed inset-0 z-40 flex flex-col bg-forest-900 px-6 pb-10 pt-32 lg:hidden"
-            initial={{ clipPath: "circle(0% at 92% 6%)" }}
-            animate={{ clipPath: "circle(150% at 92% 6%)" }}
-            exit={{ clipPath: "circle(0% at 92% 6%)" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            data-lenis-prevent
-          >
-            <nav className="flex flex-1 flex-col justify-end gap-1 overflow-y-auto" aria-label="Mobile">
-              {[...nav, { label: "Wishlist", href: "/wishlist" }, { label: "Account", href: "/account" }].map((item, i) => (
-                <div key={item.label} className="overflow-hidden">
-                  <motion.div initial={{ y: "100%" }} animate={{ y: "0%" }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.25 + i * 0.05 }}>
-                    <Link href={item.href} onClick={go(item.href)} className="flex items-baseline gap-4 font-display text-5xl text-cream">
-                      <span className="font-sans text-xs text-brass">0{i + 1}</span>
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                </div>
-              ))}
-            </nav>
-            <div className="mt-10 border-t border-cream/10 pt-6 text-sm text-sage">
-              <p>{site.hours}</p>
-              <p className="mt-1">{site.phone}</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <SearchOverlay open={searchOpen} onClose={closeSearch} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }
 
-const iconClass = "relative grid size-11 place-items-center rounded-full text-cream/85 transition-colors hover:bg-cream/10 hover:text-cream";
-
-function IconButton({ children, label, className, onClick }: { children: React.ReactNode; label: string; className?: string; onClick?: () => void }) {
+function HeaderIcon({ href, label, icon, count, className }: { href: string; label: string; icon: React.ReactNode; count?: number; className?: string }) {
   return (
-    <button aria-label={label} title={label} onClick={onClick} className={cn(iconClass, className)}>
-      {children}
-    </button>
+    <Link href={href} aria-label={count ? `${label}, ${count} saved` : label} className={cn("relative flex-col items-center rounded-xl px-2 py-1 text-ink transition-colors hover:bg-leaf-50", className)}>
+      <span className="relative">
+        {icon}
+        {!!count && <span className="absolute -right-2 -top-2 grid min-w-5 place-items-center rounded-full bg-leaf-700 px-1 text-[0.65rem] font-bold leading-5 text-white">{count}</span>}
+      </span>
+      <span className="mt-0.5 hidden text-[0.7rem] font-semibold lg:block">{label}</span>
+    </Link>
   );
 }
 
-function IconLink({ children, label, href, className }: { children: React.ReactNode; label: string; href: string; className?: string }) {
+function PlantsMenu() {
+  const { collections, products } = useCatalog();
+  const featured = products.find((p) => p.featured) ?? products[0];
+  const groups = [
+    { title: "By type", items: collections.filter((c) => c.group === "Type" || c.group === "Need") },
+    { title: "By room", items: collections.filter((c) => c.group === "Room") },
+    { title: "By light", items: collections.filter((c) => c.group === "Light") },
+  ];
   return (
-    <Link href={href} aria-label={label} title={label} className={cn(iconClass, className)}>
-      {children}
-    </Link>
+    <div className="container-x grid grid-cols-[1fr_1fr_1fr_280px] gap-8 py-8">
+      {groups.map((g) => (
+        <div key={g.title}>
+          <p className="eyebrow text-muted">{g.title}</p>
+          <ul className="mt-3 space-y-1">
+            {g.items.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/collections/${c.slug}`} className="block rounded-lg px-2 py-1.5 text-sm font-medium text-ink hover:bg-leaf-50 hover:text-leaf-700">
+                  {c.title.replace(" for Beginners", "")}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {featured && (
+        <Link href={`/plants/${featured.id}`} className="group overflow-hidden rounded-2xl border border-line">
+          <div className="relative aspect-[4/3] bg-leaf-50">
+            <Image src={img(featured.image)} alt={featured.name} fill sizes="280px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div className="p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-leaf-700">Bestseller</p>
+            <p className="mt-1 font-semibold">{featured.name}</p>
+            <p className="text-sm text-muted">From {formatINR(featured.price)}</p>
+          </div>
+        </Link>
+      )}
+      <Link href="/plants" className="col-span-4 -mt-2 text-sm font-bold text-leaf-700 hover:underline">
+        View all plants →
+      </Link>
+    </div>
+  );
+}
+
+function PreferencesMenu() {
+  return (
+    <div className="container-x grid grid-cols-3 gap-3 py-8 xl:grid-cols-6">
+      {preferences.map((p) => (
+        <Link key={p.slug} href={`/collections/${p.slug}`} className="rounded-2xl border border-line p-4 transition-colors hover:border-leaf-600 hover:bg-leaf-50">
+          <span className="text-2xl" aria-hidden>
+            {p.emoji}
+          </span>
+          <p className="mt-2 font-semibold">{p.label}</p>
+          <p className="text-xs text-muted">{p.note}</p>
+        </Link>
+      ))}
+      <Link href="/#finder" className="col-span-3 flex items-center justify-between rounded-2xl bg-leaf-700 px-5 py-4 text-white xl:col-span-6">
+        <span>
+          <span className="block font-semibold">Not sure? Take the 1-minute plant finder quiz</span>
+          <span className="text-sm text-white/80">Tell us about your light, space and pets — we&rsquo;ll pick for you.</span>
+        </span>
+        <Sparkles className="size-6" />
+      </Link>
+    </div>
+  );
+}
+
+function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <motion.div className="absolute inset-0 bg-ink/40" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+          <motion.aside
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ type: "tween", duration: 0.28 }}
+            className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-white"
+          >
+            <div className="flex items-center justify-between border-b border-line p-4">
+              <Logo />
+              <button onClick={onClose} aria-label="Close menu" className="grid size-10 place-items-center rounded-lg">
+                <X className="size-5" />
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto p-4" aria-label="Mobile">
+              <ul className="space-y-1">
+                {nav.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} onClick={onClose} className="flex items-center justify-between rounded-xl px-3 py-3 font-semibold hover:bg-leaf-50">
+                      {item.label}
+                      {"badge" in item && <span className="rounded bg-sun px-1.5 py-0.5 text-[0.6rem] font-bold uppercase">{item.badge}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="eyebrow mt-6 px-3 text-muted">Shop by preference</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {preferences.map((p) => (
+                  <Link key={p.slug} href={`/collections/${p.slug}`} onClick={onClose} className="rounded-xl border border-line p-3 text-sm font-semibold">
+                    <span aria-hidden>{p.emoji}</span> {p.label}
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-6 grid grid-cols-2 gap-2 text-sm font-semibold">
+                <Link href="/account" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
+                  My account
+                </Link>
+                <Link href="/wishlist" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
+                  Wishlist
+                </Link>
+                <Link href="/track-order" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
+                  Track order
+                </Link>
+                <Link href="/contact" onClick={onClose} className="rounded-xl bg-leaf-50 p-3">
+                  Help
+                </Link>
+              </div>
+            </nav>
+            <p className="border-t border-line p-4 text-xs text-muted">
+              {site.hours} · {site.phone}
+            </p>
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }

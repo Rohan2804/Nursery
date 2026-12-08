@@ -1,29 +1,29 @@
-import { Bestsellers } from "@/components/home/Bestsellers";
-import { CarePromise } from "@/components/home/CarePromise";
-import { Hero } from "@/components/home/Hero";
-import { Manifesto } from "@/components/home/Manifesto";
-import { Marquee } from "@/components/home/Marquee";
+import { CategoryCircles } from "@/components/home/CategoryCircles";
+import { GuidesTeaser } from "@/components/home/GuidesTeaser";
+import { HeroBanner } from "@/components/home/HeroBanner";
+import { BestsellerRail, CollectionRail } from "@/components/home/HomeRails";
 import { PlantFinder } from "@/components/home/PlantFinder";
-import { Services } from "@/components/home/Services";
-import { ShopBySpace } from "@/components/home/ShopBySpace";
-import { Visit } from "@/components/home/Visit";
-import { Preloader } from "@/components/layout/Preloader";
+import { Preferences } from "@/components/home/Preferences";
+import { RoomsGrid } from "@/components/home/RoomsGrid";
+import { ServicesBanner } from "@/components/home/ServicesBanner";
+import { TrustStrip } from "@/components/home/TrustStrip";
+import { VisitBanner } from "@/components/home/VisitBanner";
 
 export default function Home() {
   return (
-    <>
-      <Preloader />
-      <main>
-        <Hero />
-        <Marquee />
-        <Bestsellers />
-        <ShopBySpace />
-        <Manifesto />
-        <CarePromise />
-        <PlantFinder />
-        <Visit />
-        <Services />
-      </main>
-    </>
+    <main>
+      <HeroBanner />
+      <CategoryCircles />
+      <TrustStrip />
+      <BestsellerRail />
+      <Preferences />
+      <ServicesBanner />
+      <CollectionRail slug="easy-care-plants" title="Perfect for beginners" subtitle="Forgiving plants that thrive even if you forget to water" />
+      <PlantFinder />
+      <RoomsGrid />
+      <CollectionRail slug="pet-friendly-plants" title="Safe for pets" subtitle="Non-toxic picks for homes with cats and dogs" />
+      <GuidesTeaser />
+      <VisitBanner />
+    </main>
   );
 }

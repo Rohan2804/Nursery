@@ -33,12 +33,12 @@ export default function VisitPage() {
         title={[
           "Soil on your",
           <>
-            <em className="text-lime">shoes.</em>
+            <span className="text-leaf-700">shoes.</span>
           </>,
         ]}
         intro={`Wander ${site.acres} acres of greenhouses and open beds, talk to the growers who raised every plant, and pick your own specimen.`}
         image={IMAGES.gardenPath}
-        imageAlt="A garden path at the Vanam nursery"
+        imageAlt="A garden path at the Nakshatra nursery"
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Button href="#book">Book a guided tour</Button>
@@ -49,41 +49,41 @@ export default function VisitPage() {
       </PageHeader>
 
       <section className="container-x grid gap-6 pb-24 lg:grid-cols-3">
-        <FadeUp className="rounded-[28px] border border-cream/10 p-8">
-          <MapPin className="size-6 text-lime" />
-          <h2 className="mt-8 font-display text-3xl">Find us</h2>
-          <address className="mt-4 space-y-1 not-italic text-cream/70">
+        <FadeUp className="rounded-[28px] border border-line p-8">
+          <MapPin className="size-6 text-leaf-700" />
+          <h2 className="mt-8 text-lg font-semibold">Find us</h2>
+          <address className="mt-4 space-y-1 not-italic text-ink/70">
             {site.address.map((l) => (
               <p key={l}>{l}</p>
             ))}
           </address>
-          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-semibold text-lime underline-offset-4 hover:underline">
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-semibold text-leaf-700 underline-offset-4 hover:underline">
             Open in Google Maps →
           </a>
         </FadeUp>
-        <FadeUp delay={0.06} className="rounded-[28px] border border-cream/10 p-8">
-          <Clock className="size-6 text-lime" />
-          <h2 className="mt-8 font-display text-3xl">Opening hours</h2>
+        <FadeUp delay={0.06} className="rounded-[28px] border border-line p-8">
+          <Clock className="size-6 text-leaf-700" />
+          <h2 className="mt-8 text-lg font-semibold">Opening hours</h2>
           <dl className="mt-4 space-y-2 text-sm">
             {week.map((d) => (
-              <div key={d} className="flex justify-between border-b border-cream/5 pb-2">
-                <dt className="text-cream/60">{d}</dt>
+              <div key={d} className="flex justify-between border-b border-line pb-2">
+                <dt className="text-ink/60">{d}</dt>
                 <dd>8:00 am – 7:30 pm</dd>
               </div>
             ))}
           </dl>
         </FadeUp>
-        <FadeUp delay={0.12} className="rounded-[28px] border border-cream/10 p-8">
-          <Car className="size-6 text-lime" />
-          <h2 className="mt-8 font-display text-3xl">Good to know</h2>
-          <ul className="mt-4 space-y-3 text-sm text-cream/70">
+        <FadeUp delay={0.12} className="rounded-[28px] border border-line p-8">
+          <Car className="size-6 text-leaf-700" />
+          <h2 className="mt-8 text-lg font-semibold">Good to know</h2>
+          <ul className="mt-4 space-y-3 text-sm text-ink/70">
             <li>Free parking for 60 cars, plus space for tempos to load large plants.</li>
             <li>Wheelchair-friendly main paths and greenhouse.</li>
             <li>Leashed dogs are welcome.</li>
             <li>Large orders can be delivered same-day from the nursery.</li>
           </ul>
           <p className="mt-6 flex items-center gap-2 text-sm">
-            <Phone className="size-4 text-lime" /> {site.phone}
+            <Phone className="size-4 text-leaf-700" /> {site.phone}
           </p>
         </FadeUp>
       </section>
@@ -94,33 +94,33 @@ export default function VisitPage() {
           {zones.map(({ icon: Icon, title, body, image }, i) => (
             <FadeUp key={title} delay={i * 0.06} className="group relative aspect-[16/11] overflow-hidden rounded-[28px]">
               <Image src={img(image)} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8">
-                <Icon className="size-6 text-lime" />
-                <h3 className="mt-4 font-display text-4xl">{title}</h3>
-                <p className="mt-2 max-w-md text-cream/75">{body}</p>
+                <Icon className="size-6 text-white" />
+                <h3 className="mt-3 text-xl font-semibold text-white">{title}</h3>
+                <p className="mt-1 max-w-md text-sm text-white/85">{body}</p>
               </div>
             </FadeUp>
           ))}
         </div>
       </section>
 
-      <section id="book" className="scroll-mt-24 border-t border-cream/10 py-24">
+      <section id="book" className="scroll-mt-24 border-t border-line py-24">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-32">
             <SectionLabel index="02">Guided tours</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,5rem)] leading-[0.92] tracking-[-0.03em]">
-              Walk with a <em className="text-lime">grower.</em>
+            <h2 className="mt-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">
+              Walk with a <span className="text-leaf-700">grower.</span>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/70">
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">
               A free 45-minute tour through the greenhouses and propagation houses, with time for questions and a cutting to take home.
             </p>
-            <ul className="mt-8 space-y-3 text-sm text-cream/75">
+            <ul className="mt-8 space-y-3 text-sm text-ink/75">
               <li className="flex items-center gap-3">
-                <Clock className="size-4 text-lime" /> Daily at 10 am and 4 pm
+                <Clock className="size-4 text-leaf-700" /> Daily at 10 am and 4 pm
               </li>
               <li className="flex items-center gap-3">
-                <Users className="size-4 text-lime" /> Up to 12 people per tour — schools and groups welcome
+                <Users className="size-4 text-leaf-700" /> Up to 12 people per tour — schools and groups welcome
               </li>
             </ul>
           </div>

@@ -19,24 +19,24 @@ export function Reviews({ product }: { product: Product }) {
   const dist = [five, 100 - five - 6, 4, 1, 1];
 
   return (
-    <section id="reviews" className="container-x border-t border-cream/10 py-[clamp(5rem,9vw,8rem)]">
+    <section id="reviews" className="container-x border-t border-line py-12 lg:py-16">
       <div className="grid gap-14 lg:grid-cols-[320px_1fr]">
         <div>
           <SectionLabel index="02">Reviews</SectionLabel>
-          <p className="mt-8 font-display text-8xl leading-none">{product.rating}</p>
+          <p className="mt-8 text-5xl font-bold leading-none">{product.rating}</p>
           <div className="mt-3 flex gap-1">
             {Array.from({ length: 5 }, (_, i) => (
-              <Star key={i} className={cn("size-5", i < Math.round(product.rating) ? "fill-brass text-brass" : "text-cream/20")} />
+              <Star key={i} className={cn("size-5", i < Math.round(product.rating) ? "fill-sun text-sun" : "text-ink/20")} />
             ))}
           </div>
-          <p className="mt-2 text-sm text-cream/60">Based on {product.reviews} reviews</p>
+          <p className="mt-2 text-sm text-ink/60">Based on {product.reviews} reviews</p>
           <div className="mt-8 space-y-2">
             {dist.map((pct, i) => (
-              <div key={i} className="flex items-center gap-3 text-xs text-cream/60">
+              <div key={i} className="flex items-center gap-3 text-xs text-ink/60">
                 <span className="w-3">{5 - i}</span>
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/10">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-leaf-50">
                   <motion.div
-                    className="h-full rounded-full bg-lime"
+                    className="h-full rounded-full bg-leaf-700"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${pct}%` }}
                     viewport={{ once: true }}
@@ -57,18 +57,18 @@ export function Reviews({ product }: { product: Product }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
-              className="flex flex-col rounded-[24px] border border-cream/10 bg-forest-900 p-7"
+              className="flex flex-col rounded-[24px] border border-line bg-white p-7"
             >
               <div className="flex gap-0.5">
                 {Array.from({ length: 5 }, (_, k) => (
-                  <Star key={k} className={cn("size-3.5", k < r.rating ? "fill-brass text-brass" : "text-cream/20")} />
+                  <Star key={k} className={cn("size-3.5", k < r.rating ? "fill-sun text-sun" : "text-ink/20")} />
                 ))}
               </div>
               <h3 className="mt-5 font-display text-2xl leading-tight">{r.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-cream/70">{r.body}</p>
-              <p className="mt-6 flex items-center gap-2 text-xs text-cream/50">
-                <BadgeCheck className="size-4 text-lime" />
-                <span className="font-semibold text-cream/80">{r.name}</span> · {r.city}
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70">{r.body}</p>
+              <p className="mt-6 flex items-center gap-2 text-xs text-ink/50">
+                <BadgeCheck className="size-4 text-leaf-700" />
+                <span className="font-semibold text-ink/80">{r.name}</span> · {r.city}
               </p>
             </motion.article>
           ))}

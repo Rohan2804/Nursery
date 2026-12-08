@@ -26,10 +26,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/providers/CartProvider";
-import { SectionLabel } from "@/components/ui/RevealText";
 import { findMatches, type Answers, type Match } from "@vanam/catalog";
 import { useCatalog } from "@/components/providers/CatalogProvider";
-import { cn, formatINR, img, IMAGES } from "@/lib/utils";
+import { cn, formatINR, img } from "@/lib/utils";
 
 type Option<K extends keyof Answers> = { value: NonNullable<Answers[K]>; label: string; hint: string; icon: LucideIcon };
 type Step<K extends keyof Answers = keyof Answers> = { key: K; question: string; options: Option<K>[] };
@@ -106,45 +105,41 @@ export function PlantFinder() {
   const progress = phase === "quiz" ? stepIndex / steps.length : 1;
 
   return (
-    <section id="finder" className="relative overflow-hidden py-[clamp(5rem,10vw,9rem)]">
-      <div className="absolute inset-0">
-        <Image src={img(IMAGES.ferns)} alt="" fill sizes="100vw" className="object-cover opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest-950 via-forest-950/70 to-forest-950" />
-      </div>
+    <section id="finder" className="relative scroll-mt-36 pt-14">
 
       <div className="container-x relative">
-        <div className="mx-auto max-w-5xl">
+        <div className="rounded-3xl bg-leaf-50 px-4 py-10 sm:px-8 lg:px-12">
           <div className="flex flex-col items-center text-center">
-            <SectionLabel index="04">Plant finder</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(2.6rem,6vw,6rem)] leading-[0.92] tracking-[-0.03em]">
+            <p className="eyebrow text-leaf-700">Plant finder quiz</p>
+            <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight text-ink">
               Four questions.
               <br />
-              <em className="text-lime">Your perfect match.</em>
+              <span className="text-leaf-700">Your perfect plant.</span>
             </h2>
           </div>
 
-          <div className="mt-14 overflow-hidden rounded-[32px] border border-cream/10 bg-forest-900/70 backdrop-blur-2xl">
+          <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-3xl border border-line bg-white shadow-card">
             {/* Progress */}
-            <div className="flex items-center justify-between gap-6 border-b border-cream/10 px-6 py-5 md:px-10">
+            <div className="flex items-center justify-between gap-6 border-b border-line px-6 py-4 md:px-8">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => (phase === "quiz" ? setStepIndex((i) => Math.max(0, i - 1)) : restart())}
                   disabled={phase === "quiz" && stepIndex === 0}
                   aria-label={phase === "quiz" ? "Previous question" : "Start over"}
-                  className="grid size-10 place-items-center rounded-full border border-cream/15 transition-colors enabled:hover:bg-cream/10 disabled:opacity-30"
+                  className="grid size-10 place-items-center rounded-full border border-line transition-colors enabled:hover:bg-leaf-50 disabled:opacity-30"
                 >
                   {phase === "quiz" ? <ArrowLeft className="size-4" /> : <RotateCcw className="size-4" />}
                 </button>
-                <span className="eyebrow text-sage">
+                <span className="eyebrow text-muted">
                   {phase === "quiz" ? `Question ${stepIndex + 1} of ${steps.length}` : "Your matches"}
                 </span>
               </div>
-              <div className="h-1 w-32 overflow-hidden rounded-full bg-cream/10 md:w-64">
-                <motion.div className="h-full rounded-full bg-lime" animate={{ width: `${progress * 100}%` }} transition={{ duration: 0.8, ease }} />
+              <div className="h-1 w-32 overflow-hidden rounded-full bg-leaf-100 md:w-64">
+                <motion.div className="h-full rounded-full bg-leaf-600" animate={{ width: `${progress * 100}%` }} transition={{ duration: 0.8, ease }} />
               </div>
             </div>
 
-            <div className="min-h-[460px] px-6 py-10 md:px-10 md:py-14">
+            <div className="min-h-[400px] px-6 py-8 md:px-8 md:py-10">
               <AnimatePresence mode="wait">
                 {phase === "quiz" && (
                   <motion.div
@@ -154,10 +149,10 @@ export function PlantFinder() {
                     exit={{ opacity: 0, x: -60 }}
                     transition={{ duration: 0.6, ease }}
                   >
-                    <h3 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-tight">{step.question}</h3>
+                    <h3 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-semibold leading-tight text-ink">{step.question}</h3>
                     <div
                       className={cn(
-                        "mt-10 grid gap-3",
+                        "mt-6 grid gap-3",
                         step.options.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : step.options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
                       )}
                     >
@@ -172,24 +167,24 @@ export function PlantFinder() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, ease, delay: 0.1 + i * 0.06 }}
                             className={cn(
-                              "group relative flex min-h-44 flex-col justify-between rounded-3xl border p-6 text-left transition-colors duration-500",
-                              selected ? "border-lime bg-lime text-forest-950" : "border-cream/10 bg-cream/[0.03] hover:border-cream/30 hover:bg-cream/[0.07]",
+                              "group relative flex min-h-36 flex-col justify-between rounded-2xl border-2 p-5 text-left transition-colors duration-300",
+                              selected ? "border-leaf-700 bg-leaf-50" : "border-line bg-white hover:border-leaf-600/60 hover:bg-leaf-50/60",
                             )}
                           >
                             <span className="flex items-start justify-between">
-                              <Icon className={cn("size-7 transition-transform duration-500 group-hover:scale-110", selected ? "text-forest-950" : "text-lime")} strokeWidth={1.4} />
+                              <Icon className={cn("size-7 transition-transform duration-500 group-hover:scale-110", "text-leaf-700")} strokeWidth={1.6} />
                               <span
                                 className={cn(
                                   "grid size-6 place-items-center rounded-full border transition-colors",
-                                  selected ? "border-forest-950 bg-forest-950 text-lime" : "border-cream/25",
+                                  selected ? "border-leaf-700 bg-leaf-700 text-white" : "border-line",
                                 )}
                               >
                                 {selected && <Check className="size-3.5" />}
                               </span>
                             </span>
                             <span>
-                              <span className="block font-display text-2xl leading-tight">{o.label}</span>
-                              <span className={cn("mt-1 block text-sm", selected ? "text-forest-950/70" : "text-cream/55")}>{o.hint}</span>
+                              <span className="block text-base font-semibold leading-tight text-ink">{o.label}</span>
+                              <span className="mt-1 block text-sm text-muted">{o.hint}</span>
                             </span>
                           </motion.button>
                         );
@@ -207,10 +202,10 @@ export function PlantFinder() {
                     className="flex min-h-[380px] flex-col items-center justify-center text-center"
                   >
                     <motion.div animate={{ rotate: 360 }} transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}>
-                      <Sprout className="size-12 text-lime" strokeWidth={1.2} />
+                      <Sprout className="size-12 text-leaf-700" strokeWidth={1.4} />
                     </motion.div>
-                    <p className="mt-6 font-display text-3xl">Walking the nursery rows…</p>
-                    <p className="mt-2 text-sm text-sage">Matching your space against 1,200+ varieties</p>
+                    <p className="mt-5 text-xl font-semibold">Walking the nursery rows…</p>
+                    <p className="mt-2 text-sm text-muted">Matching your space against 1,200+ varieties</p>
                   </motion.div>
                 )}
 
@@ -230,9 +225,9 @@ function Results({ matches, onRestart }: { matches: Match[]; onRestart: () => vo
   if (matches.length === 0) {
     return (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex min-h-[380px] flex-col items-center justify-center text-center">
-        <Unlink className="size-10 text-lime" />
-        <p className="mt-4 font-display text-3xl">No perfect match — yet.</p>
-        <p className="mt-2 text-sage">Our plant doctors can suggest something on WhatsApp.</p>
+        <Unlink className="size-10 text-leaf-700" />
+        <p className="mt-4 text-xl font-semibold">No perfect match — yet.</p>
+        <p className="mt-2 text-muted">Our plant doctors can suggest something on WhatsApp.</p>
       </motion.div>
     );
   }
@@ -240,50 +235,50 @@ function Results({ matches, onRestart }: { matches: Match[]; onRestart: () => vo
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <h3 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-tight">
-          We think you&rsquo;ll <em className="text-lime">love these.</em>
+        <h3 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-semibold leading-tight text-ink">
+          We think you&rsquo;ll <span className="text-leaf-700">love these.</span>
         </h3>
-        <button onClick={onRestart} className="flex items-center gap-2 text-sm font-semibold text-sage transition-colors hover:text-cream">
+        <button onClick={onRestart} className="flex items-center gap-2 text-sm font-semibold text-leaf-700 hover:underline">
           <RotateCcw className="size-4" /> Retake the quiz
         </button>
       </div>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
         {matches.map(({ product, score, reasons }, i) => (
           <motion.article
             key={product.id}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: i * 0.12 }}
-            className={cn("group overflow-hidden rounded-3xl bg-bone text-forest-950", i === 0 && "md:-translate-y-4")}
+            className={cn("group overflow-hidden rounded-2xl border bg-white", i === 0 ? "border-leaf-600 ring-1 ring-leaf-600" : "border-line")}
           >
-            <div className="relative aspect-[5/4] overflow-hidden">
+            <div className="relative aspect-[5/4] overflow-hidden bg-leaf-50">
               <Image src={img(product.image)} alt={product.name} fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" />
-              <span className="absolute left-3 top-3 rounded-full bg-forest-950 px-3 py-1.5 text-xs font-bold text-lime">{score}% match</span>
-              {i === 0 && <span className="absolute right-3 top-3 rounded-full bg-lime px-3 py-1.5 text-xs font-bold">Top pick</span>}
+              <span className="absolute left-3 top-3 rounded-md bg-leaf-700 px-2.5 py-1 text-xs font-bold text-white">{score}% match</span>
+              {i === 0 && <span className="absolute right-3 top-3 rounded-md bg-sun px-2.5 py-1 text-xs font-bold text-ink">Top pick</span>}
             </div>
-            <div className="p-6">
+            <div className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <Link href={`/plants/${product.id}`} className="font-display text-2xl leading-tight hover:text-moss">
+                  <Link href={`/plants/${product.id}`} className="text-base font-semibold leading-tight hover:text-leaf-700">
                     {product.name}
                   </Link>
-                  <p className="text-xs italic text-forest-950/50">{product.botanical}</p>
+                  <p className="text-xs italic text-muted">{product.botanical}</p>
                 </div>
-                <p className="font-semibold">{formatINR(product.price)}</p>
+                <p className="font-bold">{formatINR(product.price)}</p>
               </div>
               <ul className="mt-4 space-y-1.5">
                 {reasons.map((r) => (
-                  <li key={r} className="flex items-center gap-2 text-sm text-forest-950/75">
-                    <Check className="size-3.5 shrink-0 text-moss" /> {r}
+                  <li key={r} className="flex items-center gap-2 text-sm text-ink/75">
+                    <Check className="size-3.5 shrink-0 text-leaf-600" /> {r}
                   </li>
                 ))}
               </ul>
               <button
                 onClick={() => add(product)}
-                className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-forest-950 text-sm font-semibold text-cream transition-colors hover:bg-forest-700"
+                className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-leaf-700 text-sm font-bold text-white transition-colors hover:bg-leaf-800"
               >
-                <Plus className="size-4" /> Add to bag
+                <Plus className="size-4" /> Add to cart
               </button>
             </div>
           </motion.article>

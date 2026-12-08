@@ -25,6 +25,7 @@ import { site } from "@/lib/site";
 import { cn, formatINR, img } from "@/lib/utils";
 import { variantLabel } from "@vanam/catalog";
 import { useCatalog } from "@/components/providers/CatalogProvider";
+import { Logo } from "@/components/layout/Header";
 import { Field, Select, STATES } from "./fields";
 import { OrderPlaced } from "./OrderPlaced";
 
@@ -142,11 +143,11 @@ export function Checkout() {
 
   if (lines.length === 0) {
     return (
-      <div className="flex min-h-[100svh] flex-col items-center justify-center bg-bone px-6 text-center text-forest-950">
-        <ShoppingBag className="size-12 text-moss" strokeWidth={1.2} />
-        <h1 className="mt-6 font-display text-5xl">Your bag is empty</h1>
-        <p className="mt-3 text-forest-950/60">Every great jungle starts with a single leaf.</p>
-        <Link href="/#bestsellers" className="mt-8 inline-flex h-14 items-center rounded-full bg-forest-950 px-8 font-semibold text-cream">
+      <div className="flex min-h-[100svh] flex-col items-center justify-center bg-paper px-6 text-center text-ink">
+        <ShoppingBag className="size-12 text-leaf-700" strokeWidth={1.2} />
+        <h1 className="mt-6 text-2xl font-bold">Your bag is empty</h1>
+        <p className="mt-3 text-ink/60">Every great jungle starts with a single leaf.</p>
+        <Link href="/#bestsellers" className="mt-8 inline-flex h-14 items-center rounded-xl bg-leaf-700 px-8 font-bold text-white">
           Explore plants
         </Link>
       </div>
@@ -156,15 +157,12 @@ export function Checkout() {
   const fullDate = (d: Date) => d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
 
   return (
-    <div className="min-h-[100svh] bg-bone text-forest-950 lg:grid lg:grid-cols-[1fr_minmax(420px,0.8fr)]">
+    <div className="min-h-[100svh] bg-paper text-ink lg:grid lg:grid-cols-[1fr_minmax(420px,0.8fr)]">
       {/* ---------- Form ---------- */}
       <div className="px-[clamp(1rem,5vw,5rem)] pb-24">
         <header className="flex h-24 items-center justify-between">
-          <Link href="/" className="font-display text-[2rem] leading-none tracking-tight">
-            {site.name}
-            <span className="text-brass">.</span>
-          </Link>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-forest-950/60">
+          <Logo />
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink/60">
             <Lock className="size-3.5" /> Secure checkout
           </p>
         </header>
@@ -174,11 +172,11 @@ export function Checkout() {
         </MobileSummary>
 
         <div className="mx-auto max-w-2xl pt-6 lg:pt-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-forest-950/60 hover:text-forest-950">
+          <Link href="/" className="inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink">
             <ArrowLeft className="size-4" /> Continue shopping
           </Link>
-          <h1 className="mt-6 font-display text-[clamp(3rem,6vw,5rem)] leading-[0.9] tracking-[-0.03em]">
-            Almost <em className="text-moss">home.</em>
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight">
+            Almost <span className="text-leaf-700">home.</span>
           </h1>
 
           <Steps current={step} />
@@ -219,7 +217,7 @@ export function Checkout() {
             summary={`${fullDate(days[dayIndex])} · ${SLOTS.find((s) => s.id === slot)!.time}${gift ? " · Gift wrapped" : ""}`}
             onEdit={() => setStep(1)}
           >
-            <p className="eyebrow text-forest-950/50">Choose a day</p>
+            <p className="eyebrow text-ink/50">Choose a day</p>
             <div className="no-scrollbar -mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1">
               {days.map((d, i) => (
                 <button
@@ -228,21 +226,21 @@ export function Checkout() {
                   aria-pressed={dayIndex === i}
                   className={cn(
                     "relative flex w-[84px] shrink-0 flex-col items-center rounded-2xl border py-4 transition-colors duration-300",
-                    dayIndex === i ? "border-forest-950 bg-forest-950 text-cream" : "border-forest-950/15 hover:border-forest-950/40",
+                    dayIndex === i ? "border-leaf-700 bg-leaf-700 text-white" : "border-ink/15 hover:border-ink/40",
                   )}
                 >
                   <span className="text-xs uppercase tracking-wider opacity-70">{i === 0 ? "Tmrw" : d.toLocaleDateString("en-IN", { weekday: "short" })}</span>
-                  <span className="mt-1 font-display text-3xl leading-none">{d.getDate()}</span>
+                  <span className="mt-1 text-lg font-semibold leading-none">{d.getDate()}</span>
                   <span className="mt-1 text-xs opacity-70">{d.toLocaleDateString("en-IN", { month: "short" })}</span>
-                  {i === 0 && <span className="absolute -top-2 rounded-full bg-lime px-2 py-0.5 text-[0.6rem] font-bold text-forest-950">EXPRESS</span>}
+                  {i === 0 && <span className="absolute -top-2 rounded-full bg-leaf-700 px-2 py-0.5 text-[0.6rem] font-bold text-white">EXPRESS</span>}
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-xs text-forest-950/55">
+            <p className="mt-3 text-xs text-ink/55">
               {express ? `Express next-day delivery · ${formatINR(EXPRESS_FEE)}` : delivery === 0 ? "Standard delivery · Free" : `Standard delivery · ${formatINR(STANDARD_FEE)} (free above ${formatINR(site.freeDeliveryAbove)})`}
             </p>
 
-            <p className="eyebrow mt-8 text-forest-950/50">Time window</p>
+            <p className="eyebrow mt-8 text-ink/50">Time window</p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               {SLOTS.map((s) => (
                 <button
@@ -251,7 +249,7 @@ export function Checkout() {
                   aria-pressed={slot === s.id}
                   className={cn(
                     "rounded-2xl border p-4 text-left transition-colors duration-300",
-                    slot === s.id ? "border-forest-950 bg-forest-950 text-cream" : "border-forest-950/15 hover:border-forest-950/40",
+                    slot === s.id ? "border-leaf-700 bg-leaf-700 text-white" : "border-ink/15 hover:border-ink/40",
                   )}
                 >
                   <span className="block text-sm font-bold">{s.label}</span>
@@ -260,12 +258,12 @@ export function Checkout() {
               ))}
             </div>
 
-            <div className="mt-8 rounded-2xl border border-forest-950/15 p-5">
+            <div className="mt-8 rounded-2xl border border-ink/15 p-5">
               <label className="flex cursor-pointer items-center gap-4">
-                <Gift className="size-5 text-moss" />
+                <Gift className="size-5 text-leaf-700" />
                 <span className="flex-1">
                   <span className="block font-semibold">This is a gift</span>
-                  <span className="text-sm text-forest-950/60">Linen wrap, hidden prices &amp; a hand-written note · {formatINR(GIFT_WRAP_FEE)}</span>
+                  <span className="text-sm text-ink/60">Linen wrap, hidden prices &amp; a hand-written note · {formatINR(GIFT_WRAP_FEE)}</span>
                 </span>
                 <Toggle on={gift} onChange={setGift} label="Gift wrap" />
               </label>
@@ -278,9 +276,9 @@ export function Checkout() {
                       placeholder="Your message (we'll write it by hand)"
                       aria-label="Gift message"
                       rows={3}
-                      className="mt-4 w-full resize-none rounded-xl border border-forest-950/15 bg-white/60 p-4 text-sm focus:border-forest-950 focus:outline-none"
+                      className="mt-4 w-full resize-none rounded-xl border border-ink/15 bg-white/60 p-4 text-sm focus:border-leaf-600 focus:outline-none"
                     />
-                    <p className="text-right text-xs text-forest-950/40">{giftNote.length}/200</p>
+                    <p className="text-right text-xs text-ink/40">{giftNote.length}/200</p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -299,22 +297,22 @@ export function Checkout() {
                   key={id}
                   className={cn(
                     "flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition-colors duration-300",
-                    payment === id ? "border-forest-950 bg-white" : "border-forest-950/15 hover:border-forest-950/40",
+                    payment === id ? "border-leaf-700 bg-leaf-50" : "border-ink/15 hover:border-ink/40",
                   )}
                 >
                   <input type="radio" name="payment" value={id} checked={payment === id} onChange={() => setPayment(id)} className="sr-only" />
-                  <span className={cn("grid size-5 place-items-center rounded-full border-2 transition-colors", payment === id ? "border-forest-950" : "border-forest-950/25")}>
-                    {payment === id && <motion.span layoutId="pay-dot" className="size-2.5 rounded-full bg-forest-950" />}
+                  <span className={cn("grid size-5 place-items-center rounded-full border-2 transition-colors", payment === id ? "border-leaf-700" : "border-ink/25")}>
+                    {payment === id && <motion.span layoutId="pay-dot" className="size-2.5 rounded-full bg-leaf-700" />}
                   </span>
                   <span className="flex-1">
                     <span className="block font-semibold">{label}</span>
-                    <span className="text-sm text-forest-950/55">{note}</span>
+                    <span className="text-sm text-ink/55">{note}</span>
                   </span>
-                  <Icon className="size-5 text-moss" strokeWidth={1.5} />
+                  <Icon className="size-5 text-leaf-700" strokeWidth={1.5} />
                 </label>
               ))}
             </div>
-            <p className="mt-4 flex items-center gap-2 text-xs text-forest-950/55">
+            <p className="mt-4 flex items-center gap-2 text-xs text-ink/55">
               <Lock className="size-3.5" />
               {payment === "cod" ? "Pay in cash or UPI when your plants arrive." : "You'll complete payment on our secure payment partner's page. We never store card details."}
             </p>
@@ -322,13 +320,13 @@ export function Checkout() {
             <button
               onClick={placeOrder}
               disabled={placing}
-              className="group relative mt-8 flex h-16 w-full items-center justify-center overflow-hidden rounded-full bg-forest-950 text-lg font-semibold text-cream disabled:cursor-wait"
+              className="group relative mt-8 flex h-16 w-full items-center justify-center overflow-hidden rounded-xl bg-leaf-700 text-lg font-bold text-white disabled:cursor-wait"
             >
-              <span className="absolute inset-0 translate-y-full bg-forest-700 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+              <span className="absolute inset-0 translate-y-full bg-leaf-800 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
               <AnimatePresence mode="wait" initial={false}>
                 {placing ? (
                   <motion.span key="placing" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="relative flex items-center gap-3">
-                    <span className="size-4 animate-spin rounded-full border-2 border-cream/30 border-t-lime" /> Placing your order…
+                    <span className="size-4 animate-spin rounded-full border-2 border-line border-t-white" /> Placing your order…
                   </motion.span>
                 ) : (
                   <motion.span key="place" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="relative">
@@ -337,13 +335,13 @@ export function Checkout() {
                 )}
               </AnimatePresence>
             </button>
-            <p className="mt-4 text-center text-xs text-forest-950/45">By placing this order you agree to our terms and 30-day happiness guarantee.</p>
+            <p className="mt-4 text-center text-xs text-ink/45">By placing this order you agree to our terms and 30-day happiness guarantee.</p>
           </StepCard>
         </div>
       </div>
 
       {/* ---------- Summary (desktop) ---------- */}
-      <aside className="hidden bg-forest-950 text-cream lg:block">
+      <aside className="hidden border-l border-line bg-leaf-50 text-ink lg:block">
         <div className="sticky top-0 max-h-[100svh] overflow-y-auto px-12 py-24" data-lenis-prevent>
           <Summary lines={lines} subtotal={subtotal} discount={discount} delivery={delivery} gift={gift} cod={payment === "cod"} total={total} promo={promo} setPromo={setPromo} express={express} dark />
         </div>
@@ -363,15 +361,15 @@ function Steps({ current }: { current: number }) {
           <span
             className={cn(
               "grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors duration-500",
-              i < current ? "bg-moss text-cream" : i === current ? "bg-forest-950 text-cream" : "border border-forest-950/20 text-forest-950/50",
+              i < current ? "bg-leaf-600 text-ink" : i === current ? "bg-leaf-700 text-white" : "border border-ink/20 text-ink/50",
             )}
           >
             {i < current ? <Check className="size-4" /> : i + 1}
           </span>
-          <span className={cn("text-sm font-semibold", i > current && "text-forest-950/40")}>{l}</span>
+          <span className={cn("text-sm font-semibold", i > current && "text-ink/40")}>{l}</span>
           {i < labels.length - 1 && (
-            <span className="relative h-px flex-1 bg-forest-950/15">
-              <motion.span className="absolute inset-y-0 left-0 bg-moss" animate={{ width: i < current ? "100%" : "0%" }} transition={{ duration: 0.8, ease }} />
+            <span className="relative h-px flex-1 bg-ink/15">
+              <motion.span className="absolute inset-y-0 left-0 bg-leaf-600" animate={{ width: i < current ? "100%" : "0%" }} transition={{ duration: 0.8, ease }} />
             </span>
           )}
         </li>
@@ -384,19 +382,19 @@ function StepCard({ index, current, title, summary, onEdit, children }: { index:
   const done = index < current;
   const active = index === current;
   return (
-    <section className={cn("mt-6 rounded-[28px] border transition-colors duration-500", active ? "border-forest-950/15 bg-white/50 p-6 sm:p-8" : "border-forest-950/10 p-6")}>
+    <section className={cn("mt-6 rounded-[28px] border transition-colors duration-500", active ? "border-ink/15 bg-white/50 p-6 sm:p-8" : "border-ink/10 p-6")}>
       <div className="flex items-center justify-between gap-4">
-        <h2 className={cn("font-display leading-none transition-all duration-500", active ? "text-4xl" : "text-2xl", !active && !done && "text-forest-950/35")}>
-          <span className="mr-3 font-sans text-xs font-bold text-moss">0{index + 1}</span>
+        <h2 className={cn("font-display leading-none transition-all duration-500", active ? "text-4xl" : "text-2xl", !active && !done && "text-ink/35")}>
+          <span className="mr-3 font-sans text-xs font-bold text-leaf-700">0{index + 1}</span>
           {title}
         </h2>
         {done && (
-          <button onClick={onEdit} className="flex items-center gap-1.5 text-sm font-semibold text-moss hover:text-forest-950">
+          <button onClick={onEdit} className="flex items-center gap-1.5 text-sm font-semibold text-leaf-700 hover:text-ink">
             <Pencil className="size-3.5" /> Edit
           </button>
         )}
       </div>
-      {done && summary && <p className="mt-3 text-sm text-forest-950/60">{summary}</p>}
+      {done && summary && <p className="mt-3 text-sm text-ink/60">{summary}</p>}
       <AnimatePresence initial={false}>
         {active && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.7, ease }} className="overflow-hidden">
@@ -413,9 +411,9 @@ function ContinueButton({ children, className, onClick }: { children: ReactNode;
     <button
       type={onClick ? "button" : "submit"}
       onClick={onClick}
-      className={cn("group relative mt-4 flex h-14 items-center justify-center overflow-hidden rounded-full bg-forest-950 font-semibold text-cream", className)}
+      className={cn("group relative mt-4 flex h-14 items-center justify-center overflow-hidden rounded-xl bg-leaf-700 font-bold text-white", className)}
     >
-      <span className="absolute inset-0 translate-y-full bg-forest-700 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+      <span className="absolute inset-0 translate-y-full bg-leaf-800 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
       <span className="relative">{children}</span>
     </button>
   );
@@ -432,7 +430,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
         e.preventDefault();
         onChange(!on);
       }}
-      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300", on ? "bg-moss" : "bg-forest-950/15")}
+      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300", on ? "bg-leaf-600" : "bg-ink/15")}
     >
       <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 32 }} className={cn("absolute top-1 size-5 rounded-full bg-white shadow", on ? "right-1" : "left-1")} />
     </button>
@@ -457,8 +455,8 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
   const { planters } = useCatalog();
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState<string | null>(null);
-  const muted = dark ? "text-cream/55" : "text-forest-950/55";
-  const rule = dark ? "border-cream/10" : "border-forest-950/10";
+  const muted = dark ? "text-ink/55" : "text-ink/55";
+  const rule = dark ? "border-line" : "border-ink/10";
 
   const apply = (e: React.FormEvent) => {
     e.preventDefault();
@@ -472,15 +470,15 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
 
   return (
     <div>
-      {dark && <p className="eyebrow text-sage">Order summary</p>}
+      {dark && <p className="eyebrow text-muted">Order summary</p>}
       <ul className={cn("space-y-5", dark && "mt-8")}>
         {lines.map((l) => (
           <li key={l.key} className="flex items-center gap-4">
             <div className="relative shrink-0">
-              <div className={cn("relative size-20 overflow-hidden rounded-2xl", dark ? "bg-forest-800" : "bg-forest-950/5")}>
+              <div className={cn("relative size-20 overflow-hidden rounded-2xl", dark ? "bg-white" : "bg-ink/5")}>
                 <Image src={img(l.product.image)} alt={l.product.name} fill sizes="80px" className="object-cover" />
               </div>
-              <span className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-lime text-xs font-bold text-forest-950">{l.qty}</span>
+              <span className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-leaf-700 text-xs font-bold text-white">{l.qty}</span>
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-xl leading-tight">{l.product.name}</p>
@@ -493,9 +491,9 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
 
       <div className={cn("mt-8 border-t pt-6", rule)}>
         {promo ? (
-          <div className={cn("flex items-center justify-between rounded-2xl px-4 py-3", dark ? "bg-lime/10" : "bg-moss/10")}>
+          <div className={cn("flex items-center justify-between rounded-2xl px-4 py-3", "bg-leaf-100")}>
             <span className="flex items-center gap-2 text-sm">
-              <Tag className="size-4 text-lime" />
+              <Tag className="size-4 text-leaf-700" />
               <b>{promo}</b> <span className={muted}>· {PROMOS[promo].label}</span>
             </span>
             <button onClick={() => setPromo(null)} aria-label="Remove code">
@@ -517,13 +515,13 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
               placeholder="Gift card or promo code"
               className={cn(
                 "h-12 min-w-0 flex-1 rounded-full border bg-transparent px-5 text-sm uppercase placeholder:normal-case focus:outline-none",
-                dark ? "border-cream/15 placeholder:text-cream/40 focus:border-lime" : "border-forest-950/15 placeholder:text-forest-950/40 focus:border-forest-950",
+                dark ? "border-line placeholder:text-ink/40 focus:border-leaf-700" : "border-ink/15 placeholder:text-ink/40 focus:border-leaf-600",
               )}
             />
-            <button className={cn("h-12 rounded-full px-5 text-sm font-semibold", dark ? "bg-cream/10 hover:bg-cream/20" : "bg-forest-950/10")}>Apply</button>
+            <button className={cn("h-12 rounded-full px-5 text-sm font-semibold", dark ? "bg-white hover:bg-leaf-100" : "bg-ink/10")}>Apply</button>
           </form>
         )}
-        {codeError && <p className="mt-2 pl-2 text-xs text-[#e0714a]">{codeError}</p>}
+        {codeError && <p className="mt-2 pl-2 text-xs text-sale">{codeError}</p>}
       </div>
 
       <dl className={cn("mt-6 space-y-3 border-t pt-6 text-sm", rule)}>
@@ -538,7 +536,7 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
         <span className="font-semibold">Total</span>
         <span className="text-right">
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span key={total} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} className="block font-display text-5xl leading-none">
+            <motion.span key={total} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} className="block text-2xl font-bold leading-none">
               {formatINR(total)}
             </motion.span>
           </AnimatePresence>
@@ -547,15 +545,15 @@ function Summary({ lines, subtotal, discount, delivery, gift, cod, total, promo,
       </div>
 
       {dark && (
-        <div className="mt-12 grid grid-cols-3 gap-3 border-t border-cream/10 pt-8 text-center text-xs text-cream/60">
+        <div className="mt-12 grid grid-cols-3 gap-3 border-t border-line pt-8 text-center text-xs text-ink/60">
           <p>
-            <span className="block font-display text-2xl text-cream">30</span>day guarantee
+            <span className="block font-display text-2xl text-ink">30</span>day guarantee
           </p>
           <p>
-            <span className="block font-display text-2xl text-cream">0</span>plastic packaging
+            <span className="block font-display text-2xl text-ink">0</span>plastic packaging
           </p>
           <p>
-            <span className="block font-display text-2xl text-cream">{new Date().getFullYear() - site.established}</span>years growing
+            <span className="block font-display text-2xl text-ink">{new Date().getFullYear() - site.established}</span>years growing
           </p>
         </div>
       )}
@@ -567,7 +565,7 @@ function Row({ label, value, muted, accent }: { label: string; value: string; mu
   return (
     <div className="flex justify-between">
       <dt className={muted}>{label}</dt>
-      <dd className={cn("font-semibold", accent && "text-moss")}>{value}</dd>
+      <dd className={cn("font-semibold", accent && "text-leaf-700")}>{value}</dd>
     </div>
   );
 }
@@ -576,7 +574,7 @@ function MobileSummary({ lines, total, children }: { lines: Line[]; total: numbe
   const [open, setOpen] = useState(false);
   const count = lines.reduce((n, l) => n + l.qty, 0);
   return (
-    <div className="-mx-[clamp(1rem,5vw,5rem)] border-y border-forest-950/10 bg-white/50 lg:hidden">
+    <div className="-mx-[clamp(1rem,5vw,5rem)] border-y border-ink/10 bg-white/50 lg:hidden">
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center justify-between px-[clamp(1rem,5vw,5rem)] py-4 text-sm">
         <span className="flex items-center gap-2 font-semibold">
           <ShoppingBag className="size-4" />

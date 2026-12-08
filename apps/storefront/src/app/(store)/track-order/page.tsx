@@ -18,7 +18,7 @@ export default function TrackOrderPage() {
         title={[
           "Where are",
           <>
-            my <em className="text-lime">plants?</em>
+            my <span className="text-leaf-700">plants?</span>
           </>,
         ]}
         intro="Use the order number from your confirmation (it starts with VN-) and the mobile number you checked out with."

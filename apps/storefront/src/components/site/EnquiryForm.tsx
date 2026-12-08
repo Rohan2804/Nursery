@@ -57,15 +57,15 @@ export function EnquiryForm({ fields, submitLabel, successTitle, successBody, cl
   };
 
   return (
-    <div className={cn("rounded-[32px] bg-bone p-6 text-forest-950 sm:p-10", className)}>
+    <div className={cn("rounded-[32px] bg-paper p-6 text-ink sm:p-10", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {sent ? (
           <motion.div key="ok" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[360px] flex-col items-center justify-center text-center">
-            <span className="grid size-16 place-items-center rounded-full bg-moss text-cream">
+            <span className="grid size-16 place-items-center rounded-full bg-leaf-600 text-ink">
               <Check className="size-7" />
             </span>
-            <p className="mt-6 font-display text-4xl">{successTitle}</p>
-            <p className="mt-3 max-w-sm text-forest-950/65">{successBody}</p>
+            <p className="mt-6 text-xl font-semibold">{successTitle}</p>
+            <p className="mt-3 max-w-sm text-ink/65">{successBody}</p>
           </motion.div>
         ) : (
           <motion.form key="form" exit={{ opacity: 0, y: -20 }} onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-2">
@@ -86,11 +86,11 @@ export function EnquiryForm({ fields, submitLabel, successTitle, successBody, cl
                       value={values[f.name] ?? ""}
                       onChange={(e) => set(f.name, e.target.value)}
                       className={cn(
-                        "w-full resize-none rounded-2xl border bg-white/60 p-4 text-[0.95rem] placeholder:text-forest-950/55 focus:border-forest-950 focus:bg-white focus:outline-none",
-                        errors[f.name] ? "border-[#c2410c]" : "border-forest-950/15",
+                        "w-full resize-none rounded-2xl border bg-white/60 p-4 text-[0.95rem] placeholder:text-ink/55 focus:border-leaf-600 focus:bg-white focus:outline-none",
+                        errors[f.name] ? "border-sale" : "border-ink/15",
                       )}
                     />
-                    {errors[f.name] && <p className="mt-1.5 pl-1 text-xs text-[#c2410c]">{errors[f.name]}</p>}
+                    {errors[f.name] && <p className="mt-1.5 pl-1 text-xs text-sale">{errors[f.name]}</p>}
                   </div>
                 );
               return (
@@ -109,9 +109,9 @@ export function EnquiryForm({ fields, submitLabel, successTitle, successBody, cl
             <button
               type="submit"
               disabled={sending}
-              className="group relative mt-3 flex h-14 items-center justify-center overflow-hidden rounded-full bg-forest-950 font-semibold text-cream sm:col-span-2"
+              className="group relative mt-3 flex h-14 items-center justify-center overflow-hidden rounded-xl bg-leaf-700 font-bold text-white sm:col-span-2"
             >
-              <span className="absolute inset-0 translate-y-full bg-forest-700 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+              <span className="absolute inset-0 translate-y-full bg-leaf-800 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
               <span className="relative">{sending ? "Sending…" : submitLabel}</span>
             </button>
           </motion.form>

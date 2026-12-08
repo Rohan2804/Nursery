@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     image: IMAGES.soilTrowel,
     date: "2026-10-02",
     readMinutes: 6,
-    author: "Vanam Growers",
+    author: "Nakshatra Growers",
     products: ["zz", "snake", "pothos", "monstera"],
     sections: [
       {
@@ -55,7 +55,7 @@ export const guides: Guide[] = [
       {
         heading: "Know your plant's personality",
         body: [
-          "Succulents, ZZ plants and snake plants store water and prefer to dry out completely. Calatheas and ferns like evenly moist soil. Pothos and Monstera sit happily in between. Every Vanam plant ships with a care card that tells you which camp it belongs to.",
+          "Succulents, ZZ plants and snake plants store water and prefer to dry out completely. Calatheas and ferns like evenly moist soil. Pothos and Monstera sit happily in between. Every Nakshatra plant ships with a care card that tells you which camp it belongs to.",
         ],
       },
     ],
@@ -68,7 +68,7 @@ export const guides: Guide[] = [
     image: "1632207691143-643e2a9a9361",
     date: "2026-09-18",
     readMinutes: 5,
-    author: "Vanam Growers",
+    author: "Nakshatra Growers",
     products: ["zz", "snake", "pothos", "calathea"],
     sections: [
       {
@@ -106,7 +106,7 @@ export const guides: Guide[] = [
     image: IMAGES.ferns,
     date: "2026-07-05",
     readMinutes: 7,
-    author: "Vanam Growers",
+    author: "Nakshatra Growers",
     products: ["snake", "zz", "rubber", "eucalyptus"],
     sections: [
       {
@@ -146,7 +146,7 @@ export const guides: Guide[] = [
     image: IMAGES.succulentsTexture,
     date: "2026-08-21",
     readMinutes: 6,
-    author: "Vanam Growers",
+    author: "Nakshatra Growers",
     products: ["monstera", "fiddle", "rubber", "spider"],
     sections: [
       {
@@ -187,7 +187,7 @@ export const guides: Guide[] = [
     image: IMAGES.calatheaLeaves,
     date: "2026-09-02",
     readMinutes: 5,
-    author: "Vanam Growers",
+    author: "Nakshatra Growers",
     products: ["calathea", "orchid", "spider", "haworthia"],
     sections: [
       {

@@ -24,7 +24,7 @@ export default async function ShopPage() {
         crumbs={[{ name: "Plants", path: "/plants" }]}
         title={[
           <>
-            The <em className="text-lime">whole</em>
+            The <span className="text-leaf-700">whole</span>
           </>,
           "nursery.",
         ]}

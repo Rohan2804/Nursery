@@ -11,7 +11,7 @@ export async function CollectionPills({ active }: { active?: string }) {
         href="/plants"
         className={cn(
           "shrink-0 rounded-full border px-4 py-2 text-sm transition-colors",
-          !active ? "border-cream bg-cream font-semibold text-forest-950" : "border-cream/15 text-cream/75 hover:border-cream/40",
+          !active ? "border-leaf-700 bg-leaf-700 font-semibold text-white" : "border-line text-ink/75 hover:border-line",
         )}
       >
         All plants
@@ -23,7 +23,7 @@ export async function CollectionPills({ active }: { active?: string }) {
           aria-current={active === c.slug ? "page" : undefined}
           className={cn(
             "shrink-0 rounded-full border px-4 py-2 text-sm transition-colors",
-            active === c.slug ? "border-cream bg-cream font-semibold text-forest-950" : "border-cream/15 text-cream/75 hover:border-cream/40",
+            active === c.slug ? "border-leaf-700 bg-leaf-700 font-semibold text-white" : "border-line text-ink/75 hover:border-line",
           )}
         >
           {c.short}

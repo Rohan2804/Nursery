@@ -1,116 +1,115 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Droplet, Heart, PawPrint, Plus, Star, Sun } from "lucide-react";
+import { defaultSize, isInStock, type Product } from "@vanam/catalog";
+import { Check, Heart, PawPrint, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { useCart } from "@/components/providers/CartProvider";
-import { defaultSize, isInStock, type Product } from "@vanam/catalog";
+import { Stars } from "@/components/shop/Stars";
 import { cn, formatINR, img } from "@/lib/utils";
 
-const lightLabel = { low: "Low light", medium: "Indirect", bright: "Bright", sun: "Full sun" } as const;
-const careLabel = { 1: "Easy care", 2: "Moderate", 3: "Expert" } as const;
+const lightLabel = { low: "Low light", medium: "Indirect light", bright: "Bright light", sun: "Full sun" } as const;
+const careLabel = { 1: "Easy care", 2: "Moderate care", 3: "Expert care" } as const;
 
 export function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
   const { add, wishlist, toggleWish } = useCart();
+  const [added, setAdded] = useState(false);
   const wished = wishlist.includes(product.id);
   const available = isInStock(product);
   const quick = product.variants.find((v) => v.size === defaultSize(product));
+  const price = quick?.price ?? product.price;
+  const compareAt = quick?.compareAt;
+  const off = compareAt ? Math.round(((compareAt - price) / compareAt) * 100) : 0;
   const lowStock = available && product.variants.every((v) => !v.active || v.stock <= v.lowStockThreshold);
 
+  const onAdd = () => {
+    add(product);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1600);
+  };
+
   return (
-    <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-forest-800">
-        <Link href={`/plants/${product.id}`} data-cursor="View" aria-label={`View ${product.name}`} className="absolute inset-0 z-[1]" />
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow duration-300 hover:shadow-lift">
+      <div className="relative aspect-square overflow-hidden bg-leaf-50">
+        <Link href={`/plants/${product.id}`} aria-label={`View ${product.name}`} className="absolute inset-0 z-[1]" />
         <Image
           src={img(product.image)}
           alt={product.name}
           fill
           priority={priority}
-          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 240px, 50vw"
           style={{ objectPosition: product.imageFocal }}
-          className={cn(
-            "object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]",
-            !available && "opacity-60 grayscale-[40%]",
-          )}
+          className={cn("object-cover transition-transform duration-500 group-hover:scale-105", !available && "opacity-60 grayscale-[40%]")}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/50 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-
-        {(product.badge || !available || lowStock) && (
-          <span
-            className={cn(
-              "pointer-events-none absolute left-3 top-3 z-[2] rounded-full px-3 py-1.5 text-[0.68rem] font-bold uppercase tracking-wider backdrop-blur",
-              !available ? "bg-forest-950/80 text-cream" : lowStock ? "bg-brass text-forest-950" : "bg-bone/90 text-forest-950",
-            )}
-          >
-            {!available ? "Sold out" : lowStock ? "Almost gone" : product.badge}
-          </span>
-        )}
-
-        <motion.button
-          whileTap={{ scale: 0.8 }}
+        <div className="pointer-events-none absolute left-2.5 right-14 top-2.5 z-[2] flex flex-col items-start gap-1.5">
+          {!available ? (
+            <Badge className="bg-ink text-white">Sold out</Badge>
+          ) : off > 0 ? (
+            <Badge className="bg-sale text-white">{off}% off</Badge>
+          ) : product.badge ? (
+            <Badge className="bg-white text-leaf-800">{product.badge}</Badge>
+          ) : null}
+          {lowStock && <Badge className="bg-sun text-ink">Few left</Badge>}
+        </div>
+        <button
           onClick={() => toggleWish(product.id)}
           aria-label={wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={wished}
-          className="absolute right-3 top-3 z-[2] grid size-10 place-items-center rounded-full bg-bone/90 text-forest-950 backdrop-blur transition-transform hover:scale-110"
+          className="absolute right-2.5 top-2.5 z-[2] grid size-9 place-items-center rounded-full bg-white/95 text-ink shadow-card transition-transform hover:scale-110"
         >
-          <Heart className={cn("size-4 transition-colors", wished && "fill-[#c2410c] text-[#c2410c]")} />
-        </motion.button>
+          <Heart className={cn("size-[18px] transition-colors", wished && "fill-sale text-sale")} />
+        </button>
+        {product.petSafe && (
+          <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-[2] inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[0.68rem] font-semibold text-leaf-800">
+            <PawPrint className="size-3" /> Pet safe
+          </span>
+        )}
+      </div>
 
-        {/* Quick add — slides up on hover, always reachable on touch */}
-        {available && quick && (
-        <div className="absolute inset-x-3 bottom-3 z-[2] translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:translate-y-[130%] md:group-hover:translate-y-0 md:group-focus-within:translate-y-0">
+      <div className="flex flex-1 flex-col p-3.5">
+        <h3 className="line-clamp-2 min-h-[2.5em] font-sans text-[0.95rem] font-semibold leading-snug text-ink">
+          <Link href={`/plants/${product.id}`} className="hover:text-leaf-700">
+            {product.name}
+          </Link>
+        </h3>
+        <p className="mt-1 truncate text-xs text-muted">
+          {[product.light[0] && lightLabel[product.light[0]], careLabel[product.care]].filter(Boolean).join(" · ")}
+        </p>
+        <div className="mt-2 h-5">
+          <Stars rating={product.rating} count={product.reviews} />
+        </div>
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
+          <span className="text-lg font-bold text-ink">{formatINR(price)}</span>
+          {compareAt && <span className="text-sm text-muted line-through">{formatINR(compareAt)}</span>}
+        </p>
+        <div className="mt-auto pt-3">
           <button
-            onClick={() => add(product)}
-            className="flex h-12 w-full items-center justify-between rounded-full bg-lime pl-5 pr-1.5 text-sm font-bold text-forest-950 transition-colors hover:bg-cream"
+            onClick={onAdd}
+            disabled={!available}
+            className={cn(
+              "flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold transition-colors",
+              !available ? "cursor-not-allowed bg-line text-muted" : added ? "bg-leaf-600 text-white" : "bg-leaf-700 text-white hover:bg-leaf-800",
+            )}
           >
-            <span>
-              Add to bag <span className="font-medium opacity-60">· {formatINR(quick.price)}</span>
-            </span>
-            <span className="grid size-9 place-items-center rounded-full bg-forest-950 text-lime">
-              <Plus className="size-4" />
-            </span>
+            {!available ? (
+              "Sold out"
+            ) : added ? (
+              <>
+                <Check className="size-4" /> Added
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="size-4" /> Add to cart
+              </>
+            )}
           </button>
         </div>
-        )}
-      </div>
-
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 className="font-display text-[1.7rem] leading-[1.05] tracking-tight">
-            <Link href={`/plants/${product.id}`} className="transition-colors hover:text-lime">
-              {product.name}
-            </Link>
-          </h3>
-          <p className="mt-1 text-sm italic text-sage">{product.botanical}</p>
-        </div>
-        <div className="shrink-0 text-right">
-          <p className="text-lg font-semibold">{formatINR(product.price)}</p>
-          {product.compareAt && <p className="text-sm text-cream/40 line-through">{formatINR(product.compareAt)}</p>}
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-cream/60">
-        {product.reviews > 0 && (
-          <span className="flex items-center gap-1.5">
-            <Star className="size-3.5 fill-brass text-brass" />
-            <b className="text-cream">{product.rating}</b> ({product.reviews})
-          </span>
-        )}
-        {product.light[0] && (
-          <span className="flex items-center gap-1.5">
-            <Sun className="size-3.5" /> {lightLabel[product.light[0]]}
-          </span>
-        )}
-        <span className="flex items-center gap-1.5">
-          <Droplet className="size-3.5" /> {careLabel[product.care]}
-        </span>
-        {product.petSafe && (
-          <span className="flex items-center gap-1.5 text-lime">
-            <PawPrint className="size-3.5" /> Pet safe
-          </span>
-        )}
       </div>
     </article>
   );
+}
+
+function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <span className={cn("max-w-full truncate rounded-md px-2 py-1 text-[0.68rem] font-bold uppercase tracking-wide shadow-sm", className)}>{children}</span>;
 }

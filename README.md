@@ -1,11 +1,11 @@
-# Vanam — House of Plants
+# Nakshatra — House of Plants
 
-Monorepo for the Vanam nursery's online presence.
+Monorepo for the Nakshatra nursery's online presence. (Internal package names still use the `@vanam/` scope.)
 
 | Path | What | Dev URL | Production |
 | --- | --- | --- | --- |
-| `apps/storefront` | Customer website (Next.js) | http://localhost:3000 | www.vanam.in |
-| `apps/admin` | Catalog admin (Next.js + Supabase) | http://localhost:3001 | admin.vanam.in |
+| `apps/storefront` | Customer website (Next.js) | http://localhost:3000 | www.nakshatra.in |
+| `apps/admin` | Catalog admin (Next.js + Supabase) | http://localhost:3001 | admin.vanam.in (to be renamed) |
 | `packages/catalog` | Shared catalog types, pricing, collection rules, seed data | — | — |
 | `packages/theme` | Shared brand tokens (colours, fonts) | — | — |
 | `supabase/` | Database schema, security policies and seed SQL | — | — |
@@ -37,7 +37,9 @@ npm run dev:admin
 
 Paths in this section are relative to `apps/storefront/` unless they start with `packages/`.
 
-Premium online storefront for the nursery. Next.js 15 · React 19 · Tailwind CSS v4 · Framer Motion · Lenis smooth scroll.
+Bright, shop-first storefront (Ugaoo-style UX). Next.js 15 · React 19 · Tailwind CSS v4 · Framer Motion.
+
+**Services:** `/rent-plants` (offices, events & homes — rates, bundles and a quote builder) and `/garden-maintenance` (plans, add-ons and 4-step online booking). Rates and service areas are placeholders in `src/lib/services.ts`.
 
 ## Run it
 
@@ -65,19 +67,17 @@ Open http://localhost:3000
 
 ## Homepage sections
 
-1. **Preloader** — curtain + counter, once per session
-2. **Hero** — full-bleed greenhouse that recedes into a framed window on scroll, masked headline reveal, pointer parallax, "Plant of the month" card
-3. **Marquee** — brand promises ticker
-4. **Collection** — filterable bestseller grid with quick-add, wishlist, care badges
-5. **Shop by space** — By room / By light; expanding accordion on desktop, swipe cards on mobile
-6. **Our roots** — words light up as you scroll, with inline image pills
-7. **Care promise** — four trust pillars
-8. **Plant finder** — 4-question quiz scored against the real catalogue
-9. **Visit the nursery** — parallax collage, animated stats, address & booking
-10. **Landscaping services** — list with a cursor-following image preview
-11. **Footer** — newsletter, links, giant wordmark
+1. **Banner carousel** — shop, rent and maintenance slides
+2. **Shop by category** — round category images
+3. **Trust strip** — delivery, guarantee, freshness, plant doctors
+4. **Bestselling plants** — tabbed product carousel (bestsellers, under ₹999, pet friendly, statement)
+5. **Shop by preference** — beginners, pet friendly, low light, air purifying, sunny balconies, gifting + quiz CTA
+6. **Plant services** — Rent a plant & Garden maintenance
+7. **Perfect for beginners** — product carousel
+8. **Plant finder quiz** — 4 questions → matched plants
+9. **Shop by room**, **Safe for pets** carousel, **Care guides**, **Visit the nursery**
 
-Global: hide-on-scroll header with announcement bar, slide-out bag with free-delivery progress (persists in the browser), contextual cursor labels, reduced-motion support.
+Header: offers strip, logo, live search (press **/**), account/wishlist/cart, category bar with Plants and Shop-by-preference menus.
 
 ## All pages
 

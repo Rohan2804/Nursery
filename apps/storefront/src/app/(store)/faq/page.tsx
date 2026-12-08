@@ -21,7 +21,7 @@ export default function FaqPage() {
         title={[
           "Good",
           <>
-            <em className="text-lime">questions.</em>
+            <span className="text-leaf-700">questions.</span>
           </>,
         ]}
         intro="Everything you might want to know before (and after) bringing a plant home."
@@ -31,7 +31,7 @@ export default function FaqPage() {
           <ul className="sticky top-32 space-y-3 text-sm">
             {faqGroups.map((g) => (
               <li key={g.title}>
-                <a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="text-cream/60 hover:text-lime">
+                <a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="text-ink/60 hover:text-leaf-700">
                   {g.title}
                 </a>
               </li>
@@ -41,19 +41,19 @@ export default function FaqPage() {
         <div className="space-y-16">
           {faqGroups.map((g) => (
             <section key={g.title} id={g.title.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-32">
-              <h2 className="eyebrow mb-4 text-sage">{g.title}</h2>
+              <h2 className="eyebrow mb-4 text-muted">{g.title}</h2>
               <FaqAccordion items={g.items} />
             </section>
           ))}
-          <div className="rounded-[28px] border border-cream/10 p-8">
-            <p className="font-display text-3xl">Still curious?</p>
-            <p className="mt-2 text-cream/65">
+          <div className="rounded-[28px] border border-line p-8">
+            <p className="text-lg font-semibold">Still curious?</p>
+            <p className="mt-2 text-ink/65">
               Our plant doctors are on{" "}
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-lime underline underline-offset-4">
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-leaf-700 underline underline-offset-4">
                 WhatsApp
               </a>{" "}
               or you can{" "}
-              <Link href="/contact" className="text-lime underline underline-offset-4">
+              <Link href="/contact" className="text-leaf-700 underline underline-offset-4">
                 contact us
               </Link>
               .

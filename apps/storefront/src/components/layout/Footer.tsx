@@ -1,134 +1,138 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
-import { useState } from "react";
+import { Check, Clock, Headphones, Leaf, Mail, MapPin, Phone, ShieldCheck, Truck } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { footerNav, site } from "@/lib/site";
+import { formatINR } from "@/lib/utils";
+import { Logo } from "./Header";
+
+const TRUST = [
+  { icon: Truck, title: "Pan-India delivery", body: `Free above ${formatINR(site.freeDeliveryAbove)}` },
+  { icon: ShieldCheck, title: "30-day guarantee", body: "Healthy plants, or we replace them" },
+  { icon: Leaf, title: "Nursery grown", body: `Raised by us since ${site.established}` },
+  { icon: Headphones, title: "Plant experts", body: "Help on WhatsApp, for life" },
+];
 
 export function Footer() {
   const [email, setEmail] = useState("");
   const [joined, setJoined] = useState(false);
 
   return (
-    <footer className="grain relative overflow-hidden bg-forest-950 pt-24 text-cream">
-      <div className="container-x">
-        <div className="grid gap-16 border-b border-cream/10 pb-16 lg:grid-cols-[1.2fr_2fr]">
-          <div>
-            <p className="eyebrow text-brass">Letters from the nursery</p>
-            <h3 className="mt-4 max-w-md font-display text-5xl leading-[0.95] md:text-6xl">
-              Seasonal care notes, rare arrivals &amp; <em className="text-lime">first dibs.</em>
-            </h3>
-            <form
-              className="mt-8 max-w-md"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (email.includes("@")) setJoined(true);
-              }}
-            >
-              <div className="relative flex h-16 items-center overflow-hidden rounded-full border border-cream/20 bg-cream/[0.04] pl-6 focus-within:border-lime">
-                <AnimatePresence mode="wait" initial={false}>
-                  {joined ? (
-                    <motion.p
-                      key="ok"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-2 text-sm text-lime"
-                    >
-                      <Check className="size-4" /> You&rsquo;re on the list. Welcome to the family.
-                    </motion.p>
-                  ) : (
-                    <motion.div key="form" exit={{ opacity: 0, y: -10 }} className="flex flex-1 items-center">
-                      <label htmlFor="newsletter" className="sr-only">
-                        Email address
-                      </label>
-                      <input
-                        id="newsletter"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Your email address"
-                        className="h-full flex-1 bg-transparent text-sm placeholder:text-cream/40 focus:outline-none"
-                      />
-                      <button
-                        type="submit"
-                        aria-label="Subscribe"
-                        className="mr-2 grid size-12 place-items-center rounded-full bg-lime text-forest-950 transition-transform duration-500 hover:scale-105"
-                      >
-                        <ArrowRight className="size-5" />
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </form>
-          </div>
-
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
-            {footerNav.map((col) => (
-              <div key={col.title}>
-                <p className="eyebrow text-sage">{col.title}</p>
-                <ul className="mt-5 space-y-3">
-                  {col.links.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="text-sm text-cream/75 transition-colors hover:text-lime">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div>
-              <p className="eyebrow text-sage">Visit</p>
-              <address className="mt-5 space-y-1 text-sm not-italic text-cream/75">
-                {site.address.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-                <p className="pt-3">{site.hours}</p>
-                <p className="pt-3">{site.phone}</p>
-                <p>{site.email}</p>
-              </address>
+    <footer className="mt-16 bg-leaf-900 text-white/80">
+      <div className="border-b border-white/10">
+        <div className="container-x grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+          {TRUST.map(({ icon: Icon, title, body }) => (
+            <div key={title} className="flex items-center gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/10">
+                <Icon className="size-5 text-white" />
+              </span>
+              <span>
+                <span className="block font-semibold text-white">{title}</span>
+                <span className="text-sm">{body}</span>
+              </span>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="container-x grid gap-12 py-12 lg:grid-cols-[1.2fr_2.4fr]">
+        <div>
+          <Logo light />
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">
+            A family nursery since {site.established}. {site.acres} acres of plants raised with care — now delivered across India, rented to offices and
+            looked after in your garden.
+          </p>
+          <form
+            className="mt-6 max-w-sm"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (/^\S+@\S+\.\S+$/.test(email)) setJoined(true);
+            }}
+          >
+            <p className="text-sm font-semibold text-white">Get care tips & 10% off your first order</p>
+            {joined ? (
+              <p className="mt-3 flex items-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-sm text-white">
+                <Check className="size-4" /> You&rsquo;re subscribed — check your inbox.
+              </p>
+            ) : (
+              <div className="mt-3 flex overflow-hidden rounded-xl bg-white">
+                <label htmlFor="footer-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email address"
+                  className="min-w-0 flex-1 px-4 text-sm text-ink placeholder:text-muted focus:outline-none"
+                />
+                <button className="m-1 rounded-lg bg-leaf-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-leaf-600">Subscribe</button>
+              </div>
+            )}
+          </form>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 py-6 text-xs text-cream/50 sm:flex-row">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          {footerNav.map((col) => (
+            <div key={col.title}>
+              <p className="font-semibold text-white">{col.title}</p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="transition-colors hover:text-white">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="container-x grid gap-4 border-t border-white/10 py-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <p className="flex items-start gap-2">
+          <MapPin className="mt-0.5 size-4 shrink-0" /> {site.address.join(", ")}
+        </p>
+        <p className="flex items-center gap-2">
+          <Clock className="size-4 shrink-0" /> {site.hours}
+        </p>
+        <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 hover:text-white">
+          <Phone className="size-4 shrink-0" /> {site.phone}
+        </a>
+        <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">
+          <Mail className="size-4 shrink-0" /> {site.email}
+        </a>
+      </div>
+
+      <div className="bg-black/20">
+        <div className="container-x flex flex-col items-center justify-between gap-3 py-4 text-xs sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.name} Nursery. Grown with care since {site.established}.
+            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/privacy-policy" className="transition-colors hover:text-lime">
-              Privacy
-            </Link>
-            <Link href="/terms" className="transition-colors hover:text-lime">
-              Terms
-            </Link>
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="text-white/60">We accept</span>
+            {["UPI", "Visa", "Mastercard", "RuPay", "Net banking", "COD"].map((m) => (
+              <span key={m} className="rounded bg-white/10 px-2 py-0.5 font-semibold text-white/90">
+                {m}
+              </span>
+            ))}
+          </p>
+          <div className="flex gap-4">
             {[
               ["Instagram", site.social.instagram],
               ["YouTube", site.social.youtube],
-              ["Pinterest", site.social.pinterest],
               ["WhatsApp", site.whatsapp],
             ].map(([label, href]) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 {label}
               </a>
             ))}
           </div>
         </div>
-      </div>
-
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <motion.p
-          initial={{ y: "40%" }}
-          whileInView={{ y: "0%" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          className="-mb-[0.22em] text-center font-display text-[27vw] leading-[0.8] tracking-[-0.04em] text-forest-800"
-        >
-          {site.name}
-        </motion.p>
       </div>
     </footer>
   );

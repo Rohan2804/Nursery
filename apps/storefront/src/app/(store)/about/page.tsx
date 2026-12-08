@@ -38,23 +38,23 @@ export default function AboutPage() {
         title={[
           "Three decades",
           <>
-            of <em className="text-lime">patience.</em>
+            of <span className="text-leaf-700">patience.</span>
           </>,
         ]}
         intro="We are growers first. Long before there was a website, there were early mornings, muddy boots and a family that believed plants should be raised slowly and sold honestly."
         image={IMAGES.plantShop}
-        imageAlt="Rows of plants at the Vanam nursery"
+        imageAlt="Rows of plants at the Nakshatra nursery"
       />
 
       <section className="container-x py-24">
         <SectionLabel index="01">How we grew</SectionLabel>
-        <ol className="mt-14 border-t border-cream/10">
+        <ol className="mt-14 border-t border-line">
           {timeline.map((t, i) => (
             <FadeUp key={t.year} delay={i * 0.05}>
-              <li className="grid gap-4 border-b border-cream/10 py-10 md:grid-cols-[200px_1fr_1.2fr] md:items-baseline">
-                <span className="font-display text-6xl text-brass md:text-7xl">{t.year}</span>
-                <span className="font-display text-3xl">{t.title}</span>
-                <span className="text-cream/65">{t.body}</span>
+              <li className="grid gap-4 border-b border-line py-10 md:grid-cols-[200px_1fr_1.2fr] md:items-baseline">
+                <span className="text-3xl font-bold text-leaf-700">{t.year}</span>
+                <span className="text-lg font-semibold">{t.title}</span>
+                <span className="text-ink/65">{t.body}</span>
               </li>
             </FadeUp>
           ))}
@@ -63,11 +63,11 @@ export default function AboutPage() {
 
       <section className="relative overflow-hidden">
         <div className="relative aspect-[21/9] min-h-[380px]">
-          <Image src={img(IMAGES.greenhouse)} alt="Inside the Vanam greenhouse" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-forest-950/55" />
+          <Image src={img(IMAGES.greenhouse)} alt="Inside the Nakshatra greenhouse" fill sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-ink/55" />
           <div className="container-x absolute inset-0 flex items-center">
-            <blockquote className="max-w-4xl font-display text-[clamp(2.2rem,5vw,5rem)] leading-[1] tracking-[-0.02em]">
-              &ldquo;You can&rsquo;t rush a plant. You can only give it <em className="text-lime">good reasons</em> to grow.&rdquo;
+            <blockquote className="max-w-3xl font-display text-[clamp(1.4rem,2.6vw,2.2rem)] font-semibold leading-snug text-white">
+              &ldquo;You can&rsquo;t rush a plant. You can only give it <span className="text-leaf-100">good reasons</span> to grow.&rdquo;
             </blockquote>
           </div>
         </div>
@@ -78,9 +78,9 @@ export default function AboutPage() {
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {values.map((v, i) => (
             <FadeUp key={v.title} delay={i * 0.08}>
-              <p className="font-display text-xl italic text-brass">0{i + 1}</p>
-              <h2 className="mt-4 font-display text-4xl leading-tight">{v.title}</h2>
-              <p className="mt-4 leading-relaxed text-cream/65">{v.body}</p>
+              <p className="font-display text-xl italic text-leaf-700">0{i + 1}</p>
+              <h2 className="mt-4 text-xl font-semibold leading-tight">{v.title}</h2>
+              <p className="mt-4 leading-relaxed text-ink/65">{v.body}</p>
             </FadeUp>
           ))}
         </div>
@@ -89,13 +89,13 @@ export default function AboutPage() {
       <CarePromise />
 
       <section className="container-x pb-28">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[32px] bg-lime p-10 text-forest-950 md:flex-row md:items-center md:p-14">
-          <h2 className="max-w-xl font-display text-[clamp(2.4rem,4.5vw,4rem)] leading-[0.95]">Come walk the rows with us.</h2>
+        <div className="flex flex-col items-start justify-between gap-8 rounded-[32px] bg-leaf-700 p-10 text-white md:flex-row md:items-center md:p-14">
+          <h2 className="max-w-xl font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-tight">Come walk the rows with us.</h2>
           <div className="flex flex-wrap gap-3">
             <Button href="/visit" variant="dark">
               Plan a visit
             </Button>
-            <Button href="/plants" variant="dark" icon={false} className="!bg-transparent ring-1 ring-forest-950/30">
+            <Button href="/plants" variant="dark" icon={false} className="!bg-transparent ring-1 ring-ink/30">
               Shop plants
             </Button>
           </div>
