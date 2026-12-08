@@ -18,7 +18,7 @@
   --color-paper: #fbfaf6;
 
   --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(16 40 24 / 0.04), 0 8px 24px -12px rgb(16 40 24 / 0.12);
   --shadow-lift: 0 2px 4px rgb(16 40 24 / 0.05), 0 18px 40px -16px rgb(16 40 24 / 0.22);
